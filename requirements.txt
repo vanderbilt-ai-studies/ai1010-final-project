@@ -2,3 +2,5 @@
 rdkit==2025.9.2
 PyYAML==6.0.3
 pytest==8.4.2
+# Reasoned check (Anthropic API). 0.125.0 is the newest release that installs on Python 3.9.
+anthropic==0.125.0

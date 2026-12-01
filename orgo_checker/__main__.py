@@ -13,6 +13,7 @@ import sys
 import yaml
 
 from .deterministic import check_mechanism
+from .pipeline import check_full
 
 
 def student_input(case):
@@ -34,8 +35,7 @@ def main(argv):
     if args.checks == "deterministic":
         report = check_mechanism(inp["initial_species"], inp["steps"])
     else:
-        print("full checks are not built yet", file=sys.stderr)
-        return 2
+        report = check_full(inp)
     print(json.dumps(report, indent=2))
     return 0
 

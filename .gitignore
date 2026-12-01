@@ -10,3 +10,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.env.*
+
+# local tool caches
+.pytest_cache/
