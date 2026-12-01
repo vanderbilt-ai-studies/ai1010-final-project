@@ -12,8 +12,7 @@ import sys
 
 import yaml
 
-from .deterministic import check_mechanism
-from .pipeline import check_full
+from .pipeline import check_deterministic, check_full
 
 
 def student_input(case):
@@ -33,7 +32,7 @@ def main(argv):
     with open(args.case) as f:
         inp = student_input(yaml.safe_load(f))
     if args.checks == "deterministic":
-        report = check_mechanism(inp["initial_species"], inp["steps"])
+        report = check_deterministic(inp)
     else:
         report = check_full(inp)
     print(json.dumps(report, indent=2))

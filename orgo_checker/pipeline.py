@@ -1,18 +1,39 @@
-"""Full check: deterministic checks, then the reasoned check, step by step.
+"""Full check: scope check, then deterministic and reasoned checks, step by step.
 
+0. Scope check (code): radical/pericyclic wording in conditions or arrows -> unsure,
+   and no step is checked (issue #3).
 For each step in order:
   1. Deterministic checks (atoms, charge, valence, radicals) against the previous step.
      A failure stops here and is reported; the reasoned check does not run.
   2. Reasoned check, only if step 1 passed. fail, unsure, or blocked stops here.
 Later steps are never examined once a step stops the run (AC4).
 """
-from . import reasoned
+from . import reasoned, scope
 from .deterministic import CHECK_ORDER, check_mechanism
 
 SCOPE_NOTE = (
     "Checks run: atom balance, charge balance, valence, radicals (code), then a reasoned "
     "check of the arrow pushing (AI). Stereochemistry, kinetics, and yields are NOT checked."
 )
+
+
+def _scope_unsure(report, hit):
+    report.update(verdict="unsure", first_failing_step=None, rule_broken=None,
+                  message=scope.out_of_scope_message(hit), scope={"status": "out_of_scope", **hit})
+    return report
+
+
+def check_deterministic(student):
+    """Scope check, then the deterministic checks only (no API)."""
+    hit = scope.screen(student)
+    if hit:
+        empty = {"verdict": None, "first_failing_step": None, "rule_broken": None, "message": None,
+                 "steps_checked": [], "checks_run": ["scope"]}
+        return _scope_unsure(empty, hit)
+    report = check_mechanism(student["initial_species"], student["steps"])
+    report["checks_run"] = ["scope"] + list(report["checks_run"])
+    report["scope"] = {"status": "no_out_of_scope_signal"}
+    return report
 
 
 def check_full(student, reasoned_check=reasoned.check_step):
@@ -24,9 +45,15 @@ def check_full(student, reasoned_check=reasoned.check_step):
         "failed_check": None,
         "message": None,
         "steps_checked": [],
-        "checks_run": CHECK_ORDER + ["reasoned"],
+        "checks_run": ["scope"] + CHECK_ORDER + ["reasoned"],
         "scope_note": SCOPE_NOTE,
     }
+
+    hit = scope.screen(student)
+    if hit:
+        report["checks_run"] = ["scope"]
+        return _scope_unsure(report, hit)
+    report["scope"] = {"status": "no_out_of_scope_signal"}
 
     start = check_mechanism(student["initial_species"], [])
     if start["verdict"] == "unsure":
