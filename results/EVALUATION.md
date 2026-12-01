@@ -20,7 +20,7 @@
 | E8 | Fast enough | every case < 2 s | slowest run 0.12 s | PASS |
 | E10 | Adds value over the answer-key baseline | locates more of T1–T5 than the baseline, and the baseline misses intermediate-step errors | checker 5/5 vs answer-key 1/5; answer-key passes T4, T5 | PASS |
 | E6 (person part) | Hint is clear to a student | Raphael reads each failure message | not yet done | pending |
-| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `2026-12-01_fresh_clone.md` | see file |
+| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | [`2026-12-01_fresh_clone.md`](2026-12-01_fresh_clone.md): ran at 9d8bef4 with only HOME and PATH set | PASS (recorded separately, after this run) |
 
 ## Comparison with the baselines, every case
 
@@ -46,3 +46,20 @@ Whole-suite matches: **checker 14/18**, answer-key baseline 9/18, always-pass ba
 | T16 | fail at step 1 (reversed_roles) | pass (NOT CAUGHT) | pass | pass | yes | 0.12 |
 | T17 | unsure | pass (NOT CAUGHT) | pass | pass | yes | 0.11 |
 | T18 | unsure | unsure (MATCH) | fail at step 3 (radical) | pass | yes | 0.11 |
+
+## Verdict (written after reading the run above; the standards were fixed beforehand in SPEC.md)
+
+**Against the standards:** E1, E2, E5, E6 (code part), E7, E8, E9 and E10 meet their standards. **E3 fails** (1/2): the keyword screen catches T18 but not T17, a Diels–Alder that doesn't name itself. **E4 fails** (0/3): T13, T15 and T16 need chemical reasoning, which this version does not have. The E6 person part (is each hint clear to a student?) is still pending: Raphael has to read the 5 failure messages.
+
+**Against the baselines:** the checker matches 14/18 cases, the answer-key baseline 9/18, and always-pass 8/18. Almost all of the checker's value is in the five rule-detectable error cases. It locates **5/5** at the right step with the right rule. Comparing only the final answer locates **1/5** (T1, a one-step mechanism) and calls T4 and T5 **correct**, because their errors are in an intermediate step and cancel out by the end. On correct mechanisms the checker adds nothing over always-pass. That is expected: its job there is only to avoid false alarms, which it does (0/8).
+
+**How the criteria were weighed:** E2 (no false alarms) and E5 (no answer leak) count most, and both pass. Rule-based checking trades coverage for trust: it is free, needs no key, is repeatable (E7) and fast (slowest run 0.12 s, E8). But it cannot judge chemistry (E4). An AI-based check could cover E4 at the cost of a key, money and run-to-run variation. Raphael chose the rule-based version (issue #4, SPEC Change log).
+
+**What remains uncertain**
+- **Small, mostly AI-written error set.** Only 5 cases test the rules that pass (T1–T5), and all five were written by the AI that wrote the checker. They are not from textbook problems. No textbook-sourced *wrong* mechanism has been tested.
+- **Narrow false-alarm check.** "No false alarms" rests on 7 textbook problems from chapters 7–8 plus T14.
+- **Weak leak grader.** E5's check is a string match. It would miss a hint that describes the answer in words rather than SMILES. The hints are fixed templates, which limits that risk.
+- **Scope screen tuned on one case.** It was tuned on a single AI-written case (T18).
+- **Stereochemistry** is not checked.
+
+**Overall:** the rule-based checker meets its core standards for what it claims to do: find the first step that breaks atom, charge, valence or radical rules, without false alarms or answer leaks. It does this clearly better than checking the final answer against a key. It is **not** a full mechanism checker: balanced-but-wrong chemistry (E4) and unnamed out-of-scope reactions (E3) get through.
