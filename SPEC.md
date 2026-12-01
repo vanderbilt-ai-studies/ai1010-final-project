@@ -10,21 +10,19 @@ Working document. Every revision should link the issue, result, or consult decis
 
 ## Intended behavior
 
+**This version is rule-based.** Every check is code (RDKit and a keyword screen). There is no AI or API call at run time, and no API key or environment variable is needed. Checks that need chemical reasoning (AC6, AC7) are not built in this version; see Stretch goals.
+
 1. **Input.** The student provides:
    - starting material(s) and reagents/conditions, as text or SMILES
    - an ordered list of mechanism steps, each with the resulting species (SMILES) and a short description of the arrows (e.g., "lone pair on O attacks carbonyl C")
-2. **Scope check, before any step is checked (code).** If the conditions or the student's arrow descriptions name a radical or pericyclic mechanism (for example light/hν, peroxide, AIBN, homolysis, radical, cycloaddition, Diels-Alder), the tool answers **unsure** ("out of scope") and checks no steps. This is a keyword screen, so it only catches mechanisms the student describes in those words. Anything it misses still reaches the per-step checks, where the reasoned check can also answer unsure for out-of-scope chemistry.
-3. **Checks, run per step, in order:**
-   - **Deterministic (code):** atoms balance, charge balances, no impossible valences, no unexpected radicals.
+2. **Scope check, before any step is checked (code).** If the conditions or the student's arrow descriptions name a radical or pericyclic mechanism (for example light/hν, peroxide, AIBN, homolysis, radical, cycloaddition, Diels-Alder), the tool answers **unsure** ("out of scope") and checks no steps. This is a keyword screen, so it only catches mechanisms the student describes in those words. Anything it misses goes on to the per-step checks, which may then pass or fail it as if it were in scope.
+3. **Checks, run per step, in order (all code):** atoms balance, charge balances, no impossible valences, no unexpected radicals.
      - Each step is compared to the **previous** step (step 1 is compared to the starting mixture), not to the starting mixture.
      - The checks run in a fixed order: atom balance, charge balance, valence, unexpected radical. Only the **first** rule that fails is reported at the first failing step.
      - An unexpected radical (an unpaired electron) counts as an error, because all mechanisms in scope are ionic (polar).
-   - **Reasoned (AI):** is the arrow pushing sensible for these conditions (nucleophile/electrophile roles, leaving group quality, carbocation stability and rearrangements, proton transfer logic)?
-     - Runs only on a step that passed every deterministic check. It calls Claude (Anthropic API, model `claude-opus-5-5`) with the student's starting materials, conditions, earlier steps, and the current step, and nothing else (never the expected answer or a reference mechanism).
-     - Returns one of: pass, fail (with a rule: `missed_rearrangement`, `reversed_roles`, `poor_leaving_group`, `unstable_intermediate`, `wrong_proton_transfer`, `wrong_site`, `other`), or unsure (it cannot verify the step, or the reaction type is out of scope).
-     - The API key is read only from the `ANTHROPIC_API_KEY` environment variable. If it is missing, or the API call fails, the result is **blocked**, never a pass.
+   - **Not checked in this version:** whether the arrow pushing makes chemical sense (nucleophile/electrophile roles, leaving group quality, carbocation stability and rearrangements, proton transfer logic). A step that is balanced and has valid valences passes even if the chemistry is wrong.
 4. **Output.** Stop at the **first** failing step. Say which step, which rule was broken, and a hint toward the fix. Do **not** print the full correct mechanism unless the student asks for it.
-5. **If every step passes,** say so and list which checks ran. Do not say the mechanism is "correct" beyond what the checks cover.
+5. **If every step passes,** say so and list which checks ran. Do not say the mechanism is "correct" beyond what the checks cover: a pass means "balanced, valid valences, no unexpected radicals", not "chemically right".
 6. **If the tool is unsure,** say it is unsure and which part it could not verify.
 
 ## Inputs, sources, assumptions, environment
@@ -51,10 +49,10 @@ Each criterion is an observable check, linked to cases in `tests/`.
 | AC2 | Detects a charge-balance error at the step where it happens | T3 |
 | AC3 | Flags an impossible valence (e.g., 5 bonds to carbon) | T4 |
 | AC4 | Stops at the **first** wrong step, even if later steps are also wrong | T5 |
-| AC5 | Accepts a correct SN2, SN1, E1, E2, or electrophilic-addition-to-alkene mechanism without false alarms | T6 to T12 (T9 is electrophilic addition; T12 is SN1 with a correct hydride shift) |
-| AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | T13 (T14 and T12 are correct-shift controls) |
-| AC7 | Flags an arrow from the wrong nucleophile/electrophile (reversed roles) | T15, T16 |
-| AC8 | Says "unsure" instead of guessing on out-of-scope input | T17, T18 |
+| AC5 | Accepts a correct SN2, SN1, E1, E2, or electrophilic-addition-to-alkene mechanism without false alarms | T6 to T12 (T9 is electrophilic addition; T12 is SN1 with a correct hydride shift), T14 |
+| AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | **Not built in this version:** it needs reasoning that the rule-based checks cannot do. T13 is kept as a documented known gap (T14 and T12 are correct-shift controls) |
+| AC7 | Flags an arrow from the wrong nucleophile/electrophile (reversed roles) | **Not built in this version:** it needs reasoning that the rule-based checks cannot do. T15, T16 are kept as documented known gaps |
+| AC8 | Says "unsure" instead of guessing on out-of-scope input | **Partly covered** by the keyword scope screen: T18. T17 (a Diels-Alder that does not name itself) is a known gap |
 | AC9 | Does not reveal the full correct mechanism unless asked | all failing cases |
 
 Case template (`tests/`): name, source, starting material, conditions, student mechanism steps, expected first-failing step (or "none"), expected rule broken.
@@ -71,12 +69,13 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 - Image input of a hand-drawn mechanism
 - Stereochemistry checks
 - Competing-pathway reasoning (SN2 vs. E2 given conditions)
+- AI-based reasoned check of each step (AC6 missed rearrangements, AC7 reversed roles, better AC8 scope judgement). A version calling the Anthropic API was built and unit-tested (commit 5a3fa95) but never run against the API, and was removed from this version (see Change log). Cases T13 to T17 are ready for it.
 
 ## Open questions
 
 - Which chapters/problem sets will `tests/` cases come from, and how much can be reproduced versus paraphrased (cite the source and keep cases short)?
 - Best input format for arrows that is still easy for a student to type.
-- How reliable is the reasoned check by itself, compared to with deterministic checks first?
+- How reliable would an AI reasoned check be by itself, compared to with the rule-based checks first? (Not answered: the reasoned check was never run.)
 
 ## Change log
 
@@ -92,3 +91,5 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 | 2026-12-01 | AC6 to AC8 test cases assigned (T13 to T18) | New AI-written cases; T13 uses 2-bromo-3-methylbutane because on the T12 substrate skipping the shift is not an error (tertiary to tertiary) |
 | 2026-12-01 | Specified the reasoned check: runs only after deterministic checks pass; student input only; pass/fail/unsure with a rule list; blocked without an API key | Building the reasoned check for AC6 to AC8 (T13 to T18) |
 | 2026-12-01 | Added a code scope check before the per-step checks: radical/pericyclic keywords in conditions or arrows give unsure | [#3](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/3): the radical rule called an out-of-scope radical mechanism (T18) an error instead of unsure (AC8). Raphael chose "scope check first". The keyword list was checked against T1 to T18 and matches only T18, which Claude wrote, so it is not yet tested on independent input |
+| 2026-12-01 | Scope of this version changed to a rule-based checker (atoms, charge, valence, unexpected radicals, out-of-scope keyword screen). AC6 and AC7 marked "not built in this version"; AC8 marked partly covered (T18). T13 to T17 kept unchanged as documented known gaps. AI reasoned check moved to Stretch goals | Raphael decided not to use an API key; the reasoned check could never run, so every case that needed it was blocked ([#4](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/4), closed as dropped by choice) |
+| 2026-12-01 | Removed `orgo_checker/reasoned.py`, the `--checks full` mode, and the `anthropic` dependency instead of keeping them as an optional mode | An optional mode that cannot be tested without a key would make the project harder to run and explain. The code stays in git history (commit 5a3fa95); earlier `*_full*.md` results stay in `results/` |
