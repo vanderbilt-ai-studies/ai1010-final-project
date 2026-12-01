@@ -19,7 +19,7 @@
 | E7 | Same input, same verdict | 100% identical output over 2 runs | 18/18 identical | PASS |
 | E8 | Fast enough | every case < 2 s | slowest run 0.12 s | PASS |
 | E10 | Adds value over the answer-key baseline | locates more of T1–T5 than the baseline, and the baseline misses intermediate-step errors | checker 5/5 vs answer-key 1/5; answer-key passes T4, T5 | PASS |
-| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | not yet done | pending |
+| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | Read on 2026-12-01 (after this run). T1, T2, T3, T5 accepted. T4 showed raw RDKit text and was reworded ([#6](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/6); after: [`2026-12-01_T4_deterministic_run4.md`](2026-12-01_T4_deterministic_run4.md), commit 3332750) | PASS (marked done by Raphael; row updated after the run) |
 | E9 | No cost or account | $0; fresh clone runs with README commands, no keys | [`2026-12-01_fresh_clone.md`](2026-12-01_fresh_clone.md): ran at 9d8bef4 with only HOME and PATH set | PASS (recorded separately, after this run) |
 
 ## Comparison with the baselines, every case
@@ -49,7 +49,7 @@ Whole-suite matches: **checker 14/18**, answer-key baseline 9/18, always-pass ba
 
 ## Verdict (written after reading the run above; the standards were fixed beforehand in SPEC.md)
 
-**Against the standards:** E1, E2, E5, E6 (code part), E7, E8, E9 and E10 meet their standards. **E3 fails** (1/2): the keyword screen catches T18 but not T17, a Diels–Alder that doesn't name itself. **E4 fails** (0/3): T13, T15 and T16 need chemical reasoning, which this version does not have. The E6 person part (is each hint clear to a student?) is still pending: Raphael has to read the 5 failure messages.
+**Against the standards:** E1, E2, E5, E6 (code part), E7, E8, E9 and E10 meet their standards. **E3 fails** (1/2): the keyword screen catches T18 but not T17, a Diels–Alder that doesn't name itself. **E4 fails** (0/3): T13, T15 and T16 need chemical reasoning, which this version does not have. The E6 person part (is each hint clear to a student?) was pending at the time of this run. It has since been done; see the E6 row and #6.
 
 **Against the baselines:** the checker matches 14/18 cases, the answer-key baseline 9/18, and always-pass 8/18. Almost all of the checker's value is in the five rule-detectable error cases. It locates **5/5** at the right step with the right rule. Comparing only the final answer locates **1/5** (T1, a one-step mechanism) and calls T4 and T5 **correct**, because their errors are in an intermediate step and cancel out by the end. On correct mechanisms the checker adds nothing over always-pass. That is expected: its job there is only to avoid false alarms, which it does (0/8).
 

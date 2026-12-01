@@ -20,10 +20,10 @@ Also: a pass never means "correct", only "balanced, valid valences, no unexpecte
 
 ## What works and what does not
 
-**Latest tested version.** The checker code (`orgo_checker/`) last changed at `e0d8b4e`. All 18 cases were recorded at `dbfd6c1` ([`results/SUMMARY.md`](results/SUMMARY.md): **14 MATCH, 4 NOT CAUGHT, 0 MISMATCH, 0 BLOCKED**). The evaluation ran at `44cefa1` ([`results/EVALUATION.md`](results/EVALUATION.md)), and a fresh clone of `9d8bef4` ran with only `HOME` and `PATH` set ([`results/2026-12-01_fresh_clone.md`](results/2026-12-01_fresh_clone.md)). Later commits change only documentation, citation text in T1–T5, and a separate source-check script.
+**Latest tested version.** The checker code (`orgo_checker/`) last changed at `3332750`, which only reworded the valence hint ([#6](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/6)). T4, the only case that hits it, was rerun there ([`results/2026-12-01_T4_deterministic_run4.md`](results/2026-12-01_T4_deterministic_run4.md)). All 18 cases were recorded at `dbfd6c1` ([`results/SUMMARY.md`](results/SUMMARY.md): **14 MATCH, 4 NOT CAUGHT, 0 MISMATCH, 0 BLOCKED**). The evaluation ran at `44cefa1` ([`results/EVALUATION.md`](results/EVALUATION.md)), and a fresh clone of `9d8bef4` ran with only `HOME` and `PATH` set ([`results/2026-12-01_fresh_clone.md`](results/2026-12-01_fresh_clone.md)). Later commits change only documentation, citation text in T1–T5, and a separate source-check script.
 
 **Verdict ([`results/EVALUATION.md`](results/EVALUATION.md), standards in SPEC committed first):**
-- **Meets 8 of 10 criteria:** E1, E2, E5, E6 (code part), E7, E8, E9, E10.
+- **Meets 8 of 10 criteria:** E1, E2, E5, E6, E7, E8, E9, E10. For E6, Raphael read every hint and had the T4 hint reworded (#6).
 - **Fails 2:** E3 (1/2 out-of-scope cases) and E4 (0/3 balanced-but-wrong cases; not built).
 - **Against the baseline:** the checker locates **5/5** rule-breaking errors. Checking only the final answer against a key locates **1/5** and calls T4 and T5 correct.
 - **Whole-suite score:** 14/18, vs 9/18 for the answer-key baseline and 8/18 for "always pass". Most of the 14 comes from correct mechanisms that only need no false alarm, so the score overstates what the checker judges.
@@ -45,7 +45,6 @@ These four cases are kept, with their expected results unchanged, as documented 
 - **A pass is not proof the chemistry is right.** The checker only tests atoms, charge, valence, and unpaired electrons. A balanced but chemically wrong step passes (see T13, T15, T16).
 - **The scope screen is a keyword list** (light/hν, peroxide, AIBN, homolysis, radical, cycloaddition, Diels–Alder, …). It was tuned on one case, T18, which the AI wrote, so it is untested on independent input. A radical or pericyclic mechanism described without those words is not caught.
 - **The evidence for error detection is thin:** only 5 rule-detectable error cases (T1–T5), and the AI wrote all of them. No wrong mechanism from the textbook has been tested.
-- **Hint clarity has not been judged by a person** (E6, person part pending).
 - **Many test cases are AI-written and unconfirmed.** T1 to T5 (error cases) were drafted by Claude Code and cite only a textbook section. T13 to T18 were written by Claude Code and are not from the textbook. Only T6 to T12 come from specific textbook problems and are confirmed.
 - **Stereochemistry is not checked**, nor are kinetics or yields.
 - **AC6 and AC7 are not built.** They need reasoning about chemistry that rules over SMILES cannot do.
