@@ -6,18 +6,27 @@ A rule-based tool that checks an organic chemistry mechanism one step at a time 
 
 ## Start here: key decisions and where their records are
 
+The five most consequential decisions, each linked to where it shows:
+
 | Decision | Why | Record |
 |---|---|---|
-| Report only the **first** wrong step and explain it | Students learn from the error, not the answer key | SPEC.md, Intended behavior 4; AC4 |
-| This version is **rule-based only** (RDKit + a keyword scope screen), no AI at run time | I chose not to use an API key. Rules give checkable, repeatable verdicts, and no setup is needed | SPEC.md Change log; issue #4 (closed) |
-| Compare each step to the **previous** step; fixed check order (atoms, charge, valence, radicals); report only the first failing rule | Makes "first wrong step" well defined | SPEC.md; issue #2 |
-| Run a **scope screen first**: radical/pericyclic wording gives "unsure" | Otherwise the radical rule calls a correct radical mechanism wrong | SPEC.md; issue #3 |
-| Never claim a mechanism is correct beyond what the checks cover | A pass means "balanced, valid valences, no unexpected radicals", not "chemically right" | SPEC.md, Intended behavior 5 |
-| Failed, untestable, and blocked cases are kept and recorded, not hidden | Honest evidence is worth more than a clean-looking score | `results/`, GitHub issues |
+| **Rule-based only:** dropped the AI (API-based) reasoned check rather than keep an optional mode | I chose not to use an API key. Rules give checkable, repeatable, free verdicts. The cost is that AC6/AC7 are not built | [#4](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/4) (closed, dropped by choice), SPEC [04d489b](https://github.com/raphaelreins07-hash/ai1010-final-project/commit/04d489b), code [e0d8b4e](https://github.com/raphaelreins07-hash/ai1010-final-project/commit/e0d8b4e) |
+| **Scope screen first:** radical/pericyclic wording gives "unsure" before any rule runs | The radical rule called a correct radical mechanism (T18) wrong. I chose "scope check first" over the other options in the issue | [#3](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/3) (before/after results in the closing comment), SPEC [cd033ac](https://github.com/raphaelreins07-hash/ai1010-final-project/commit/cd033ac), code [c260c3e](https://github.com/raphaelreins07-hash/ai1010-final-project/commit/c260c3e) |
+| **Compare each step to the previous step**, with a fixed check order, reporting only the first failing rule | Makes "first wrong step" well defined. Without it, T5 would not test AC4 | [#2](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/2), SPEC [36497c3](https://github.com/raphaelreins07-hash/ai1010-final-project/commit/36497c3) |
+| **Corrected a requested test case:** T13 (missed hydride shift) was moved off the T12 substrate (the agent flagged the problem; the change was kept) | On 2-bromo-2,3-dimethylpentane the shift goes tertiary to tertiary, so skipping it is not an error. 2-bromo-3-methylbutane (secondary to tertiary) tests AC6 properly | [440e1b3](https://github.com/raphaelreins07-hash/ai1010-final-project/commit/440e1b3), SPEC Change log, T13 `notes` |
+| **Standards before results:** evaluation criteria, standards and baselines were committed before the run that judges them | So the score can't be tuned after the fact | [#5](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/5), SPEC [8c18b95](https://github.com/raphaelreins07-hash/ai1010-final-project/commit/8c18b95), then [`results/EVALUATION.md`](results/EVALUATION.md) |
+
+Also: a pass never means "correct", only "balanced, valid valences, no unexpected radicals" (SPEC, Intended behavior 5). Failed, untestable and blocked runs are all kept in `results/`.
 
 ## What works and what does not
 
-From [`results/SUMMARY.md`](results/SUMMARY.md): all 18 cases ran against one commit (`dbfd6c1`). Result: **14 MATCH, 4 NOT CAUGHT, 0 MISMATCH, 0 BLOCKED.**
+**Latest tested version.** The checker code (`orgo_checker/`) last changed at `e0d8b4e`. All 18 cases were recorded at `dbfd6c1` ([`results/SUMMARY.md`](results/SUMMARY.md): **14 MATCH, 4 NOT CAUGHT, 0 MISMATCH, 0 BLOCKED**). The evaluation ran at `44cefa1` ([`results/EVALUATION.md`](results/EVALUATION.md)), and a fresh clone of `9d8bef4` ran with only `HOME` and `PATH` set ([`results/2026-12-01_fresh_clone.md`](results/2026-12-01_fresh_clone.md)). Later commits change only documentation, citation text in T1–T5, and a separate source-check script.
+
+**Verdict ([`results/EVALUATION.md`](results/EVALUATION.md), standards in SPEC committed first):**
+- **Meets 8 of 10 criteria:** E1, E2, E5, E6 (code part), E7, E8, E9, E10.
+- **Fails 2:** E3 (1/2 out-of-scope cases) and E4 (0/3 balanced-but-wrong cases; not built).
+- **Against the baseline:** the checker locates **5/5** rule-breaking errors. Checking only the final answer against a key locates **1/5** and calls T4 and T5 correct.
+- **Whole-suite score:** 14/18, vs 9/18 for the answer-key baseline and 8/18 for "always pass". Most of the 14 comes from correct mechanisms that only need no false alarm, so the score overstates what the checker judges.
 
 **Works (a result file shows it):**
 - **AC1 to AC4:** catches an atom-count error (T1, T2), a charge error (T3), and an impossible valence (T4) at the right step, and stops at the first wrong step when a later step is also wrong (T5).
@@ -35,6 +44,8 @@ These four cases are kept, with their expected results unchanged, as documented 
 
 - **A pass is not proof the chemistry is right.** The checker only tests atoms, charge, valence, and unpaired electrons. A balanced but chemically wrong step passes (see T13, T15, T16).
 - **The scope screen is a keyword list** (light/hν, peroxide, AIBN, homolysis, radical, cycloaddition, Diels–Alder, …). It was tuned on one case, T18, which the AI wrote, so it is untested on independent input. A radical or pericyclic mechanism described without those words is not caught.
+- **The evidence for error detection is thin:** only 5 rule-detectable error cases (T1–T5), and the AI wrote all of them. No wrong mechanism from the textbook has been tested.
+- **Hint clarity has not been judged by a person** (E6, person part pending).
 - **Many test cases are AI-written and unconfirmed.** T1 to T5 (error cases) were drafted by Claude Code and cite only a textbook section. T13 to T18 were written by Claude Code and are not from the textbook. Only T6 to T12 come from specific textbook problems and are confirmed.
 - **Stereochemistry is not checked**, nor are kinetics or yields.
 - **AC6 and AC7 are not built.** They need reasoning about chemistry that rules over SMILES cannot do.
@@ -92,18 +103,19 @@ See [`SPEC.md`](SPEC.md) for the full specification, acceptance criteria, and Ch
 - `tests/cases/`: 18 mechanism cases with expected outcomes and sources (format in `tests/README.md`)
 - `results/SUMMARY.md`: one table of all 18 cases from a single run, linking each result file
 - `results/`: every earlier run is kept too, including the BLOCKED runs of the removed AI check (`*_full*.md`)
-- GitHub issues: decisions (#1, #2), a fixed failure (#3), and the dropped AI check (#4)
+- `results/EVALUATION.md`: criteria E1–E10 against their standards and two baselines, with a verdict
+- GitHub issues: decisions (#1, #2), a fixed failure with before/after runs (#3), the dropped AI check (#4), and the evaluation plan (#5)
 
 ## Data notice
 
-The checker runs entirely on your computer. It reads the case file you give it, prints its report, and (only with `run_all.py --record`) writes result files into `results/` in this folder. It sends nothing to any outside service and makes no network calls. Installing dependencies with `pip` downloads packages from PyPI, which is subject to PyPI's own policies.
+The checker runs entirely on your computer. It reads the case file you give it, prints its report, and (only with `run_all.py --record`) writes result files into `results/` in this folder. It sends nothing to any outside service and makes no network calls. The one exception is the optional developer script `scripts/check_names.py`, which sends the test-case SMILES (no user data) to PubChem; what PubChem logs is not known to me. Installing dependencies with `pip` downloads packages from PyPI, which is subject to PyPI's own policies.
 
 ## AI use and disclosure
 
 This project was built with Claude Code (Anthropic's coding agent, running the Claude Opus 5.5 model). The AI wrote and ran the code, drafted the specification changes and test cases I asked for, and recorded results. I made the decisions: the scope, the check order, scope check first, and dropping the API-based check. I chose the textbook problems for T6 to T12 and checked the chemistry I could verify myself.
 
-- **Textbook:** *Organic Chemistry*, 5e (read on Kortext). T6 to T12 come from specific problems and solutions in it, are cited in each case file, and are marked `source.status: confirmed`.
+- **Textbook:** Klein & Starkey, *Organic Chemistry*, 5e (Wiley 2025, read on Kortext). The section titles and page ranges cited in T1–T5 were checked against the publisher's table of contents. Every case SMILES was checked against PubChem names ([`results/2026-12-01_compound_names.md`](results/2026-12-01_compound_names.md)). Why each source was chosen and what was checked is in SPEC.md, "Sources". T6 to T12 come from specific problems and solutions in it, are cited in each case file, and are marked `source.status: confirmed`.
 - **AI-written cases:** T1 to T5 were drafted by Claude Code as standard SN1/SN2/E1 problems with deliberate errors. They cite a textbook section (7.3 or 7.9) and stay `unconfirmed` until I check the exact pages. T13 to T18 were written by Claude Code as deliberate test cases, are not from the textbook, and are `unconfirmed`.
 - **At run time** the checker uses no AI. Every verdict comes from code (RDKit and the keyword screen).
 - **Validation record:** `tests/` (unit tests and case files) and `results/` (`SUMMARY.md` plus every raw run). Changes made after reviewing results: T13 was moved off the T12 substrate because skipping that shift is not an error; T18's radical-rule conflict led to the scope screen (issue #3); the API-based check was dropped (issue #4).
-- **Credits:** RDKit (cheminformatics: SMILES parsing, valence and charge), PyYAML, pytest.
+- **Credits:** RDKit (cheminformatics: SMILES parsing, valence and charge), PyYAML, pytest, PubChem (NIH; used only by `scripts/check_names.py` to check case SMILES), and the Wiley table of contents for the textbook.

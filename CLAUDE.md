@@ -27,6 +27,8 @@ Orgo Mechanism Checker: checks a student's organic chemistry mechanism step by s
 - Run every case: `.venv/bin/python scripts/run_all.py` (prints expected vs actual; writes nothing).
 - Record results: `.venv/bin/python scripts/run_all.py --record` (needs a clean working tree; writes one `results/<date>_<case>_deterministic*.md` per case and `results/SUMMARY.md`). One case: `scripts/run_case.py tests/cases/T1.yaml`.
 - This version is rule-based only: no API key or environment variables (SPEC.md).
+- Evaluate against SPEC criteria E1–E10: `.venv/bin/python scripts/evaluate.py [--record]` (writes `results/EVALUATION.md`).
+- Check case SMILES against PubChem names: `.venv/bin/python scripts/check_names.py [--record]` (network; sends only SMILES).
 - Keep secrets (API keys) out of the repo. Use environment variables and `.gitignore`.
 
 ## Disclosure
