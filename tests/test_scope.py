@@ -5,7 +5,7 @@ import yaml
 
 from orgo_checker import scope
 from orgo_checker.__main__ import student_input
-from orgo_checker.pipeline import check_deterministic, check_full
+from orgo_checker.pipeline import check
 
 
 def case(n):
@@ -38,18 +38,12 @@ def test_keywords():
     assert scope.screen(mk("lightly acidic water", "proton transfer")) is None
 
 
-def test_deterministic_mode_returns_unsure_before_radical_rule():
-    r = check_deterministic(case(18))
+def test_returns_unsure_before_radical_rule():
+    r = check(case(18))
     assert (r["verdict"], r["first_failing_step"], r["rule_broken"]) == ("unsure", None, None)
     assert r["steps_checked"] == []
 
 
-def test_full_mode_never_calls_reasoned_when_out_of_scope():
-    calls = []
-    r = check_full(case(18), reasoned_check=lambda s, i: calls.append(i))
-    assert r["verdict"] == "unsure" and calls == []
-
-
 def test_in_scope_cases_unchanged():
-    assert check_deterministic(case(3))["rule_broken"] == "charge_balance"  # radical-encoded charge error still caught
-    assert check_deterministic(case(5))["first_failing_step"] == 2
+    assert check(case(3))["rule_broken"] == "charge_balance"  # radical-encoded charge error still caught
+    assert check(case(5))["first_failing_step"] == 2

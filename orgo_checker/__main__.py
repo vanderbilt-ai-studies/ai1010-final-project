@@ -1,18 +1,18 @@
-"""Run the checker on a case file.
+"""Run the checker on one case file.
 
-    python -m orgo_checker [--checks deterministic|full] tests/cases/T1.yaml
+    python -m orgo_checker tests/cases/T1.yaml
 
 Only the student-input fields of the case (starting materials, conditions,
 initial species, steps) are passed to the checker; the expected verdict and
 the reference mechanism are never read. Prints the report as JSON.
+To run every case and compare with the expected results, use scripts/run_all.py.
 """
-import argparse
 import json
 import sys
 
 import yaml
 
-from .pipeline import check_deterministic, check_full
+from .pipeline import check
 
 
 def student_input(case):
@@ -25,16 +25,11 @@ def student_input(case):
 
 
 def main(argv):
-    ap = argparse.ArgumentParser(prog="python -m orgo_checker")
-    ap.add_argument("--checks", choices=["deterministic", "full"], default="deterministic")
-    ap.add_argument("case")
-    args = ap.parse_args(argv)
-    with open(args.case) as f:
-        inp = student_input(yaml.safe_load(f))
-    if args.checks == "deterministic":
-        report = check_deterministic(inp)
-    else:
-        report = check_full(inp)
+    if len(argv) != 1:
+        print("usage: python -m orgo_checker <case.yaml>", file=sys.stderr)
+        return 2
+    with open(argv[0]) as f:
+        report = check(student_input(yaml.safe_load(f)))
     print(json.dumps(report, indent=2))
     return 0
 
