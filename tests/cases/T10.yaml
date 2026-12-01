@@ -1,0 +1,20 @@
+id: T10
+name: "E2 of tert-butyl bromide with hydroxide (concerted, one step)"
+acceptance_criteria: [AC5]
+mechanism_type: E2
+source:
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Conceptual Checkpoint 7.8"
+  status: confirmed
+notes: "Stereochemistry is NOT checked (the checker compares atoms, charge, valence, and radicals only)."
+starting_materials: ["CC(C)(C)Br"]
+conditions: "hydroxide (OH-)"
+initial_species: "CC(C)(C)Br.[OH-]"
+steps:
+  - n: 1
+    arrows: "hydroxide removes a beta H, C=C forms, bromide leaves (concerted)"
+    species: "C=C(C)C.O.[Br-]"
+expected:
+  first_failing_step: "none"
+  rule_broken: none
+  explanation: "Correct mechanism from the textbook solution. Every step should pass all deterministic checks; any flag is a false alarm (AC5)."
+reference_mechanism: "Same as the step above (textbook, Conceptual Checkpoint 7.8)."

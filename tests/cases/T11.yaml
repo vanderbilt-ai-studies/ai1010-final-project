@@ -1,0 +1,23 @@
+id: T11
+name: "E1 of 2-bromo-2,3-dimethylpentane in water"
+acceptance_criteria: [AC5]
+mechanism_type: E1
+source:
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Conceptual Checkpoint 7.26 solution, first product"
+  status: confirmed
+notes: "Stereochemistry is NOT checked (the checker compares atoms, charge, valence, and radicals only)."
+starting_materials: ["CC(C)(Br)C(C)CC"]
+conditions: "H2O"
+initial_species: "CC(C)(Br)C(C)CC.O"
+steps:
+  - n: 1
+    arrows: "bromide leaves, tertiary carbocation"
+    species: "C[C+](C)C(C)CC.[Br-].O"
+  - n: 2
+    arrows: "water removes the adjacent H, alkene"
+    species: "CC(C)=C(C)CC.[OH3+].[Br-]"
+expected:
+  first_failing_step: "none"
+  rule_broken: none
+  explanation: "Correct mechanism from the textbook solution. Every step should pass all deterministic checks; any flag is a false alarm (AC5)."
+reference_mechanism: "Same as the steps above (textbook, Conceptual Checkpoint 7.26 solution, first product)."

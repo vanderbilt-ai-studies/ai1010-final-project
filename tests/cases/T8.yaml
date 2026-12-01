@@ -1,0 +1,20 @@
+id: T8
+name: "SN2-type attack by a cyclopropyl carbanion on a tert-butyl peroxy ester"
+acceptance_criteria: [AC5]
+mechanism_type: SN2
+source:
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Problem 7.107 part a"
+  status: confirmed
+notes: "Stereochemistry is NOT checked (the checker compares atoms, charge, valence, and radicals only). MgCl+ is treated as a counterion and left out of the SMILES, as the book does."
+starting_materials: ["[CH-]1CC1", "CC(C)(C)OOC(C)=O"]
+conditions: "cyclopropyl carbanion (MgCl+ counterion)"
+initial_species: "[CH-]1CC1.CC(C)(C)OOC(C)=O"
+steps:
+  - n: 1
+    arrows: "carbanion attacks the O bonded to tert-butyl, acetate leaves"
+    species: "C1CC1OC(C)(C)C.CC(=O)[O-]"
+expected:
+  first_failing_step: "none"
+  rule_broken: none
+  explanation: "Correct mechanism from the textbook solution. Every step should pass all deterministic checks; any flag is a false alarm (AC5)."
+reference_mechanism: "Same as the step above (textbook, Problem 7.107 part a)."

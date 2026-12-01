@@ -1,0 +1,26 @@
+id: T9
+name: "Electrophilic addition of HBr to 3-bromocyclopentene via a bromonium ion"
+acceptance_criteria: [AC5]
+mechanism_type: electrophilic_addition
+source:
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 8, Problem 8.99 and its solution"
+  status: confirmed
+notes: "Stereochemistry is NOT checked (the checker compares atoms, charge, valence, and radicals only). The back-side attack in step 3 sets the trans product, which this checker cannot see."
+starting_materials: ["BrC1C=CCC1"]
+conditions: "HBr"
+initial_species: "BrC1C=CCC1.Br"
+steps:
+  - n: 1
+    arrows: "pi bond takes H from HBr, carbocation forms"
+    species: "BrC1[CH+]CCC1.[Br-]"
+  - n: 2
+    arrows: "Br lone pair attacks the cation, bromonium ion"
+    species: "C1CC2[Br+]C2C1.[Br-]"
+  - n: 3
+    arrows: "bromide attacks from the back side"
+    species: "BrC1CCCC1Br"
+expected:
+  first_failing_step: "none"
+  rule_broken: none
+  explanation: "Correct mechanism from the textbook solution. Every step should pass all deterministic checks; any flag is a false alarm (AC5)."
+reference_mechanism: "Same as the steps above (textbook solution to Problem 8.99)."

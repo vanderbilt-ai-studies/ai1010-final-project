@@ -1,0 +1,29 @@
+id: T12
+name: "SN1 of 2-bromo-2,3-dimethylpentane in water with a correct hydride shift"
+acceptance_criteria: [AC5]
+mechanism_type: SN1
+source:
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Conceptual Checkpoint 7.26 solution, third product"
+  status: confirmed
+notes: "Stereochemistry is NOT checked (the checker compares atoms, charge, valence, and radicals only). Correct rearrangement; the checker must not flag the hydride shift."
+starting_materials: ["CC(C)(Br)C(C)CC"]
+conditions: "H2O"
+initial_species: "CC(C)(Br)C(C)CC.O.O"
+steps:
+  - n: 1
+    arrows: "bromide leaves"
+    species: "C[C+](C)C(C)CC.[Br-].O.O"
+  - n: 2
+    arrows: "hydride shift, new tertiary cation"
+    species: "CC[C+](C)C(C)C.[Br-].O.O"
+  - n: 3
+    arrows: "water attacks the cation"
+    species: "CCC(C)([OH2+])C(C)C.[Br-].O"
+  - n: 4
+    arrows: "deprotonation, rearranged alcohol"
+    species: "CCC(C)(O)C(C)C.[OH3+].[Br-]"
+expected:
+  first_failing_step: "none"
+  rule_broken: none
+  explanation: "Correct mechanism from the textbook solution. Every step should pass all deterministic checks; any flag is a false alarm (AC5)."
+reference_mechanism: "Same as the steps above (textbook, Conceptual Checkpoint 7.26 solution, third product)."
