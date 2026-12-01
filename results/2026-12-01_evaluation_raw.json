@@ -1,0 +1,240 @@
+{
+  "commit": "44cefa155a01435bd9e4416d0a24162cd775f25d",
+  "run_at": "2026-12-01T17:04:21.761254-06:00",
+  "cases": {
+    "T1": {
+      "run1": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 1,\n  \"rule_broken\": \"atom_balance\",\n  \"message\": \"Atoms are not conserved: step 1 has 1 more C, 2 more H than the starting mixture. A mechanism step only moves electrons; no atoms should appear or disappear. Compare the species in step 1 with the starting mixture.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"fail\",\n        \"charge_balance\": \"not_run\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 1,\n  \"rule_broken\": \"atom_balance\",\n  \"message\": \"Atoms are not conserved: step 1 has 1 more C, 2 more H than the starting mixture. A mechanism step only moves electrons; no atoms should appear or disappear. Compare the species in step 1 with the starting mixture.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"fail\",\n        \"charge_balance\": \"not_run\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.123262292,
+        0.11851904200000002
+      ],
+      "answer_key_baseline": [
+        "fail",
+        1,
+        "atom_balance"
+      ]
+    },
+    "T2": {
+      "run1": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 2,\n  \"rule_broken\": \"atom_balance\",\n  \"message\": \"Atoms are not conserved: step 2 has 1 more C, 2 more H than step 1. A mechanism step only moves electrons; no atoms should appear or disappear. Compare the species in step 2 with step 1.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"fail\",\n        \"charge_balance\": \"not_run\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 2,\n  \"rule_broken\": \"atom_balance\",\n  \"message\": \"Atoms are not conserved: step 2 has 1 more C, 2 more H than step 1. A mechanism step only moves electrons; no atoms should appear or disappear. Compare the species in step 2 with step 1.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"fail\",\n        \"charge_balance\": \"not_run\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11569791699999998,
+        0.11540116700000003
+      ],
+      "answer_key_baseline": [
+        "fail",
+        3,
+        "atom_balance"
+      ]
+    },
+    "T3": {
+      "run1": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 1,\n  \"rule_broken\": \"charge_balance\",\n  \"message\": \"Charge is not conserved: total charge is 0 in the starting mixture but +1 in step 1. Re-check the formal charges on the atoms whose bonds changed in this step (where did the electron pair go?).\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"fail\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 1,\n  \"rule_broken\": \"charge_balance\",\n  \"message\": \"Charge is not conserved: total charge is 0 in the starting mixture but +1 in step 1. Re-check the formal charges on the atoms whose bonds changed in this step (where did the electron pair go?).\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"fail\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11668699999999999,
+        0.115534625
+      ],
+      "answer_key_baseline": [
+        "fail",
+        3,
+        "charge_balance"
+      ]
+    },
+    "T4": {
+      "run1": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 1,\n  \"rule_broken\": \"valence\",\n  \"message\": \"Impossible valence in step 1: O[CH3-]Br has an atom with more bonds than its charge allows (RDKit: Explicit valence for atom # 1 C, 5, is greater than permitted). If a new bond forms to an atom that is already full, another bond to that atom has to break in the same step.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"fail\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 1,\n  \"rule_broken\": \"valence\",\n  \"message\": \"Impossible valence in step 1: O[CH3-]Br has an atom with more bonds than its charge allows (RDKit: Explicit valence for atom # 1 C, 5, is greater than permitted). If a new bond forms to an atom that is already full, another bond to that atom has to break in the same step.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"fail\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11583187500000003,
+        0.11601787499999994
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T5": {
+      "run1": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 2,\n  \"rule_broken\": \"charge_balance\",\n  \"message\": \"Charge is not conserved: total charge is +1 in step 1 but 0 in step 2. Re-check the formal charges on the atoms whose bonds changed in this step (where did the electron pair go?).\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"fail\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"fail\",\n  \"first_failing_step\": 2,\n  \"rule_broken\": \"charge_balance\",\n  \"message\": \"Charge is not conserved: total charge is +1 in step 1 but 0 in step 2. Re-check the formal charges on the atoms whose bonds changed in this step (where did the electron pair go?).\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"fail\",\n        \"valence\": \"not_run\",\n        \"radical\": \"not_run\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11595774999999997,
+        0.11651512500000005
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T6": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 3 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 3 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11617979200000006,
+        0.11694483400000011
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T7": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 4 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 4 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11588354100000009,
+        0.11660704200000005
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T8": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.116397042,
+        0.11558424999999994
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T9": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 3 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 3 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11610741600000019,
+        0.11655712499999993
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T10": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11432158400000025,
+        0.11490437500000006
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T11": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 2 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 2 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.1166400000000003,
+        0.11661591699999985
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T12": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 4 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 4 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11713279200000004,
+        0.11561412500000001
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T13": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 3 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 3 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.1159445830000001,
+        0.1148085830000003
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T14": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 4 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 4 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11688329200000025,
+        0.11726041700000023
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T15": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11719733399999965,
+        0.11641516699999999
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T16": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11667229200000007,
+        0.1158407079999999
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T17": {
+      "run1": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"pass\",\n  \"first_failing_step\": null,\n  \"rule_broken\": \"none\",\n  \"message\": \"All 1 steps passed the deterministic checks. Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"steps_checked\": [\n    {\n      \"n\": 1,\n      \"checks\": {\n        \"atom_balance\": \"pass\",\n        \"charge_balance\": \"pass\",\n        \"valence\": \"pass\",\n        \"radical\": \"pass\"\n      }\n    }\n  ],\n  \"checks_run\": [\n    \"scope\",\n    \"atom_balance\",\n    \"charge_balance\",\n    \"valence\",\n    \"radical\"\n  ],\n  \"scope_note\": \"Only the deterministic checks ran (atom balance, charge balance, valence, radicals). Whether each arrow makes chemical sense was NOT checked.\",\n  \"scope\": {\n    \"status\": \"no_out_of_scope_signal\"\n  }\n}\n",
+      "seconds": [
+        0.11489170899999968,
+        0.11465754199999978
+      ],
+      "answer_key_baseline": [
+        "pass",
+        "none",
+        "none"
+      ]
+    },
+    "T18": {
+      "run1": "{\n  \"verdict\": \"unsure\",\n  \"first_failing_step\": null,\n  \"rule_broken\": null,\n  \"message\": \"Unsure: this looks like a radical mechanism (your conditions or arrows mention 'homolytically', 'hv', 'light', 'radical'). The checker only covers ionic mechanisms (SN1, SN2, E1, E2, acid/base proton transfer, carbonyl addition, electrophilic addition to alkenes), so it did not check any steps.\",\n  \"steps_checked\": [],\n  \"checks_run\": [\n    \"scope\"\n  ],\n  \"scope\": {\n    \"status\": \"out_of_scope\",\n    \"kind\": \"radical\",\n    \"matches\": [\n      \"homolytically\",\n      \"hv\",\n      \"light\",\n      \"radical\"\n    ]\n  }\n}\n",
+      "run2": "{\n  \"verdict\": \"unsure\",\n  \"first_failing_step\": null,\n  \"rule_broken\": null,\n  \"message\": \"Unsure: this looks like a radical mechanism (your conditions or arrows mention 'homolytically', 'hv', 'light', 'radical'). The checker only covers ionic mechanisms (SN1, SN2, E1, E2, acid/base proton transfer, carbonyl addition, electrophilic addition to alkenes), so it did not check any steps.\",\n  \"steps_checked\": [],\n  \"checks_run\": [\n    \"scope\"\n  ],\n  \"scope\": {\n    \"status\": \"out_of_scope\",\n    \"kind\": \"radical\",\n    \"matches\": [\n      \"homolytically\",\n      \"hv\",\n      \"light\",\n      \"radical\"\n    ]\n  }\n}\n",
+      "seconds": [
+        0.11268712499999989,
+        0.11293958300000018
+      ],
+      "answer_key_baseline": [
+        "fail",
+        3,
+        "radical"
+      ]
+    }
+  }
+}
