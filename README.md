@@ -32,9 +32,10 @@ A tool that checks an organic chemistry reaction mechanism one arrow-pushing ste
 ## How it works
 
 1. Student enters a starting material, reagents/conditions, and each mechanism step.
-2. Deterministic checks run first: atom balance, charge balance, valence limits.
-3. A reasoned check evaluates whether each arrow is chemically sensible for the conditions.
-4. The tool stops at the **first** failing step and explains it.
+2. A scope check (code) answers "unsure" if the conditions or arrows describe a radical or pericyclic mechanism.
+3. Deterministic checks run next: atom balance, charge balance, valence limits, unexpected radicals.
+4. A reasoned check evaluates whether each arrow is chemically sensible for the conditions.
+5. The tool stops at the **first** failing step and explains it.
 
 See `SPEC.md` for the full specification and acceptance criteria.
 
@@ -69,7 +70,7 @@ The reasoned check itself uses an AI model (Claude, through the Anthropic API) t
 
 Early build.
 
-- **Deterministic checks** (atoms, charge, valence, radicals): built. They matched the expected verdict on T1 to T12 (`results/2026-12-01_T*_deterministic.md`). They caught the planted error at the right step in T1 to T5 (AC1 to AC4) and raised no false alarm on the seven correct textbook mechanisms T6 to T12 (AC5). As expected, they do not catch T13, T15, T16, or T17, which need the reasoned check. On T18 (an out-of-scope radical mechanism) they wrongly report an error instead of "unsure" (issue #3).
+- **Deterministic checks** (atoms, charge, valence, radicals): built. They matched the expected verdict on T1 to T12 (`results/2026-12-01_T*_deterministic.md`). They caught the planted error at the right step in T1 to T5 (AC1 to AC4) and raised no false alarm on the seven correct textbook mechanisms T6 to T12 (AC5). As expected, they do not catch T13, T15, T16, or T17, which need the reasoned check. A code scope check now runs first and answers "unsure" for radical or pericyclic wording. After it was added, T18 (an out-of-scope radical mechanism) gives "unsure" as expected, and T1 to T12 and T14 still match (`results/2026-12-01_T*_deterministic_run2.md`, issue #3). The scope check is a keyword screen tuned on a case Claude wrote, so it has not been tested on independent input.
 - **Reasoned (AI) check:** code is built and unit-tested without API calls, but it has **not been run against the API yet**. No `ANTHROPIC_API_KEY` was set, so every full run that reached it is recorded as BLOCKED (`results/2026-12-01_T*_full.md`, issue #4). AC6 to AC8 are therefore untested.
 - T1 to T5 and T13 to T18 sources are unconfirmed. Stereochemistry is not checked.
 
