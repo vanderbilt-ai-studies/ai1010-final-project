@@ -19,6 +19,9 @@ Working document. Every revision should link the issue, result, or consult decis
      - The checks run in a fixed order: atom balance, charge balance, valence, unexpected radical. Only the **first** rule that fails is reported at the first failing step.
      - An unexpected radical (an unpaired electron) counts as an error, because all mechanisms in scope are ionic (polar).
    - **Reasoned (AI):** is the arrow pushing sensible for these conditions (nucleophile/electrophile roles, leaving group quality, carbocation stability and rearrangements, proton transfer logic)?
+     - Runs only on a step that passed every deterministic check. It calls Claude (Anthropic API, model `claude-opus-5-5`) with the student's starting materials, conditions, earlier steps, and the current step, and nothing else (never the expected answer or a reference mechanism).
+     - Returns one of: pass, fail (with a rule: `missed_rearrangement`, `reversed_roles`, `poor_leaving_group`, `unstable_intermediate`, `wrong_proton_transfer`, `wrong_site`, `other`), or unsure (it cannot verify the step, or the reaction type is out of scope).
+     - The API key is read only from the `ANTHROPIC_API_KEY` environment variable. If it is missing, or the API call fails, the result is **blocked**, never a pass.
 3. **Output.** Stop at the **first** failing step. Say which step, which rule was broken, and a hint toward the fix. Do **not** print the full correct mechanism unless the student asks for it.
 4. **If every step passes,** say so and list which checks ran. Do not say the mechanism is "correct" beyond what the checks cover.
 5. **If the tool is unsure,** say it is unsure and which part it could not verify.
@@ -86,3 +89,4 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 | 2026-12-01 | AC table, Test cases column only: AC5 now lists T6 to T12; AC6, AC7, AC8 marked "not written yet". Criterion wording unchanged | The textbook-sourced T10 to T12 are correct mechanisms (AC5), so the IDs the draft table had reserved for AC6 to AC8 are now used |
 | 2026-12-01 | AC5 wording now includes electrophilic addition to alkenes | T9 (textbook Problem 8.99) is an electrophilic addition listed under AC5, but AC5 only named SN2/SN1/E1/E2; coverage was already widened to include it |
 | 2026-12-01 | AC6 to AC8 test cases assigned (T13 to T18) | New AI-written cases; T13 uses 2-bromo-3-methylbutane because on the T12 substrate skipping the shift is not an error (tertiary to tertiary) |
+| 2026-12-01 | Specified the reasoned check: runs only after deterministic checks pass; student input only; pass/fail/unsure with a rule list; blocked without an API key | Building the reasoned check for AC6 to AC8 (T13 to T18) |
