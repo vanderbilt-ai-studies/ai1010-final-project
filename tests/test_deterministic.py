@@ -29,6 +29,19 @@ def test_charge_balance():
 def test_valence():
     r = check_mechanism("CBr.[OH-]", [{"n": 1, "species": "O[CH3-]Br"}])
     assert r["rule_broken"] == "valence"
+    # Plain-language hint (issue #6): names the element, charge, bond count and limit; no raw RDKit text.
+    msg = r["message"]
+    assert "carbon atom with a charge of -1 has 5 bonds" in msg and "at most 3" in msg
+    assert "RDKit" not in msg and "atom #" not in msg
+
+
+def test_valence_wording_helper():
+    from orgo_checker.deterministic import _overfull_atoms
+    assert _overfull_atoms("CC(C)(C)(C)C") == [
+        "a carbon atom with no charge has 5 bonds (counting bonds to H), but it can have at most 4"]
+    # Valid ions are not described as over-full.
+    for ok in ["C[C+](C)C", "C1CC2[Br+]C2C1", "C[N+](C)(C)C", "CC(O)=[OH+]"]:
+        assert _overfull_atoms(ok) == []
 
 
 def test_radical_with_balanced_charge():

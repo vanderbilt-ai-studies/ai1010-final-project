@@ -47,15 +47,40 @@ def total_charge(smiles):
     return sum(a.GetFormalCharge() for a in _parse(smiles).GetAtoms())
 
 
+def _overfull_atoms(frag):
+    """Plain-language description of atoms with more bonds (H included) than allowed for their charge.
+
+    Used only to word the hint; RDKit's sanitization decides whether there is a valence error.
+    The allowed maximum follows RDKit's rule for charged atoms: an ion has the valence of the
+    element with the same number of electrons (C- like N: 3; O+ like N: 3).
+    """
+    table = Chem.GetPeriodicTable()
+    mol = _parse(frag)
+    found = []
+    for atom in mol.GetAtoms():
+        bonds = int(round(sum(b.GetBondTypeAsDouble() for b in atom.GetBonds()))) + atom.GetTotalNumHs()
+        z = atom.GetAtomicNum() - atom.GetFormalCharge()
+        allowed = list(table.GetValenceList(z)) if z > 0 else []
+        if not allowed or -1 in allowed:
+            continue
+        if bonds > max(allowed):
+            q = atom.GetFormalCharge()
+            charge = "no charge" if q == 0 else f"a charge of {q:+d}"
+            name = table.GetElementName(atom.GetAtomicNum()).lower()
+            found.append(f"a {name} atom with {charge} has {bonds} bonds (counting bonds to H), "
+                         f"but it can have at most {max(allowed)}")
+    return found
+
+
 def valence_problems(smiles):
-    """Fragments that fail RDKit's valence check, with RDKit's message."""
+    """Fragments that fail RDKit's valence check, with a plain-language description."""
     problems = []
     for frag in smiles.split("."):
         mol = _parse(frag)
         try:
             Chem.SanitizeMol(mol)
-        except Chem.AtomValenceException as e:
-            problems.append({"species": frag, "detail": str(e).strip()})
+        except Chem.AtomValenceException:
+            problems.append({"species": frag, "atoms": _overfull_atoms(frag)})
         except Chem.MolSanitizeException as e:
             raise ParseError(f"RDKit could not process '{frag}': {str(e).strip()}")
     return problems
@@ -114,11 +139,12 @@ def _run_checks(prev_smiles, cur_smiles, prev_label, cur_label):
     vp = valence_problems(cur_smiles)
     if vp:
         results["valence"] = "fail"
-        species = ", ".join(p["species"] for p in vp)
+        first = vp[0]
+        what = "; ".join(first["atoms"]) or "an atom has more bonds than its charge allows"
         return results, "valence", (
-            f"Impossible valence in {cur_label}: {species} has an atom with more bonds than "
-            f"its charge allows (RDKit: {vp[0]['detail']}). If a new bond forms to an atom "
-            f"that is already full, another bond to that atom has to break in the same step."
+            f"Impossible valence in {cur_label}: in {first['species']}, {what}. "
+            f"If a new bond forms to an atom that is already full, another bond to that atom "
+            f"has to break in the same step."
         )
     results["valence"] = "pass"
 
