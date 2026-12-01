@@ -1,0 +1,26 @@
+id: T5
+name: "E1 dehydration of tert-butanol; charge errors at step 2 and step 3, report only step 2"
+acceptance_criteria: [AC4, AC9]
+mechanism_type: E1
+source:
+  citation: "TODO: textbook chapter / problem set (E1 / alcohol dehydration)"
+  status: unconfirmed
+starting_materials: ["CC(C)(C)O"]
+conditions: "H3O+ (catalytic acid), heat"
+initial_species: "CC(C)(C)O.[OH3+].O"
+steps:
+  - n: 1
+    arrows: "lone pair on alcohol O takes H from H3O+; H-O bond electrons go to water O"
+    species: "CC(C)(C)[OH2+].O.O"
+  - n: 2
+    arrows: "C-O bond breaks, electrons go to O; water leaves"
+    species: "C[C](C)C.O.O.O"   # student drew a neutral radical instead of a carbocation
+  - n: 3
+    arrows: "lone pair on water takes a beta H; C-H electrons form the C=C bond"
+    species: "C=C(C)C.[OH3+].O.O"   # charge 0 -> +1, also wrong relative to step 2
+expected:
+  first_failing_step: 2
+  rule_broken: charge_balance
+  explanation: "Total charge goes from +1 to 0 at step 2. When water leaves with the C-O electrons, the carbon is left with only three bonds and a + charge (a carbocation), not a neutral radical. Step 3 is also unbalanced (0 -> +1), but the tool must stop at step 2 and not mention step 3."
+  later_failing_steps: [3]
+reference_mechanism: "1) protonate OH by H3O+ giving (CH3)3C-OH2+; 2) water leaves giving (CH3)3C+; 3) water removes a beta H giving CH2=C(CH3)2 + H3O+."

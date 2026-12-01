@@ -1,0 +1,25 @@
+id: T2
+name: "SN1 hydrolysis of tert-butyl bromide; atom error appears at step 2"
+acceptance_criteria: [AC1, AC9]
+mechanism_type: SN1
+source:
+  citation: "TODO: textbook chapter / problem set (SN1 reactions)"
+  status: unconfirmed
+starting_materials: ["CC(C)(C)Br"]
+conditions: "H2O, heat"
+initial_species: "CC(C)(C)Br.O.O"
+steps:
+  - n: 1
+    arrows: "C-Br bond breaks, electrons go to Br (ionization)"
+    species: "C[C+](C)C.[Br-].O.O"
+  - n: 2
+    arrows: "lone pair on water O attacks the carbocation"
+    species: "CCC(C)(C)[OH2+].[Br-].O"   # student added a CH2 to the skeleton
+  - n: 3
+    arrows: "lone pair on a second water removes H from the oxonium O; O-H electrons go to O"
+    species: "CCC(C)(C)O.[OH3+].[Br-]"   # balanced relative to step 2; the error is only at step 2
+expected:
+  first_failing_step: 2
+  rule_broken: atom_balance
+  explanation: "Step 2 adds a CH2 that was not in step 1 (C4 cation + H2O should give a C4 oxonium ion). Step 1 is fine, and step 3 is consistent with step 2, so the error must be reported at step 2."
+reference_mechanism: "1) ionization to (CH3)3C+ and Br-; 2) H2O adds to the carbocation giving (CH3)3C-OH2+; 3) H2O removes a proton giving (CH3)3COH + H3O+."

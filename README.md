@@ -54,6 +54,8 @@ _TBD. Filled in once the first working version is committed._
 
 This project is built with Claude Code. The AI drafts and runs code; I make the decisions, check results against chemistry I can verify myself, and record what worked and what didn't. Test problems are adapted from my Organic Chemistry textbook and problem sets, with the chapter or problem set cited for each case in `tests/`. Reference answers come from those sources, not from the AI.
 
+Exception so far: test cases T1 to T5 (`tests/cases/`) were drafted by Claude Code as standard textbook-style SN1/SN2/E1 problems with deliberate errors. They are marked `source.status: unconfirmed` until I check them against my textbook and fill in the citation.
+
 ## Status
 
 Proposal stage. Nothing here should be read as working until a result file shows it.

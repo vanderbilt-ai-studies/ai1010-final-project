@@ -1,0 +1,22 @@
+id: T4
+name: "SN2 of bromomethane with hydroxide; transition state drawn as a five-bond carbon intermediate"
+acceptance_criteria: [AC3, AC9]
+mechanism_type: SN2
+source:
+  citation: "TODO: textbook chapter / problem set (SN2 reactions)"
+  status: unconfirmed
+starting_materials: ["CBr"]
+conditions: "NaOH, H2O"
+initial_species: "CBr.[OH-]"
+steps:
+  - n: 1
+    arrows: "lone pair on hydroxide O attacks C; C-Br bond stays"
+    species: "O[CH3-]Br"   # carbon with 5 bonds (3 H, O, Br)
+  - n: 2
+    arrows: "C-Br bond breaks, electrons go to Br"
+    species: "CO.[Br-]"
+expected:
+  first_failing_step: 1
+  rule_broken: valence
+  explanation: "Step 1 gives carbon five bonds (three H, O, and Br). Atoms and charge both balance, so only the valence check catches it. In SN2, bond forming and bond breaking happen in one concerted step; the five-coordinate species is a transition state, not an intermediate."
+reference_mechanism: "One concerted step: HO- attacks CH3 from the back while Br- leaves. Products: CH3OH + Br-."

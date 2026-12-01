@@ -1,0 +1,19 @@
+id: T1
+name: "SN2 of bromomethane with hydroxide; product has an extra CH2"
+acceptance_criteria: [AC1, AC9]
+mechanism_type: SN2
+source:
+  citation: "TODO: textbook chapter / problem set (SN2 reactions)"
+  status: unconfirmed
+starting_materials: ["CBr"]
+conditions: "NaOH, H2O"
+initial_species: "CBr.[OH-]"
+steps:
+  - n: 1
+    arrows: "lone pair on hydroxide O attacks the C bearing Br (backside); C-Br bond electrons go to Br"
+    species: "CCO.[Br-]"   # student wrote ethanol instead of methanol
+expected:
+  first_failing_step: 1
+  rule_broken: atom_balance
+  explanation: "Product has one more C and two more H than the reactants (C2H6O vs CH4O). The carbon skeleton of the substrate should not change in an SN2 step."
+reference_mechanism: "One concerted step: HO- attacks CH3 from the back, Br- leaves. Products: CH3OH + Br-."
