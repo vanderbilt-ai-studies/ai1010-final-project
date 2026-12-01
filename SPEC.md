@@ -59,10 +59,44 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 
 ## Evaluation (how we judge results)
 
+Planned and tracked in [#5](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/5). The criteria and standards below were committed **before** the evaluation run they judge (`results/EVALUATION.md`). The earlier runs (`results/SUMMARY.md`, commit dbfd6c1) came before any standards existed and are kept as they were.
+
+### The seven questions
+
+1. **Who is it for?** A first-year organic chemistry student checking their own mechanism, usually alone and without a TA (see User and need).
+2. **What should it do?** Find the first step that breaks a rule, name the rule, and give a hint without giving away the answer. Say "unsure" when the chemistry is outside what it covers.
+3. **What does a good result look like?** On a wrong mechanism, it flags the exact step where the error happens, names the right rule, and the hint points at what to fix (e.g. "total charge goes from 0 to +1 at step 1"). On a correct mechanism, it raises no alarm. On out-of-scope chemistry, it says unsure.
+4. **What does good enough mean?** The standards in the table below. In short: every rule-detectable error is located exactly, no false alarm on any correct textbook mechanism, no hint leaks the answer, and feedback comes back in under 2 seconds.
+5. **What will we look at, and compare with what?** The checker's verdict on each case in `tests/cases/` (step, rule, verdict), compared with the expected result in the case file. Two baselines run on the same cases: (a) **answer-key check**: what a student can do today, which is compare only their final answer with the key. In code, the same rules are applied to the starting mixture vs the last step only. (b) **always "pass"**: a checker that approves everything, to show what a score means.
+6. **A result that looks good but isn't:** a "pass" on T13, T15, or T16. Every step is balanced, so the checker passes them, but the chemistry is wrong. A student could read "pass" as "correct", which is why the pass message says only which checks ran (Intended behavior 5).
+7. **A score that could mislead:** "14 of 18 match" includes 8 cases whose expected result is "pass", so a checker that approves everything already scores 8/18. Also, T1–T5 and T13–T18 were written by the same AI that wrote the checker, so a match there is weaker evidence than a match on the textbook cases T6–T12.
+
+### Criteria, standards, and graders
+
+| ID | Criterion | Source | Standard (pass/fail) | Grader | Cases |
+|---|---|---|---|---|---|
+| E1 | Locates the first rule-breaking step | User need: students need *where* it went wrong (User and need); AC1–AC4 | 100% of rule-detectable error cases flagged at exactly the expected step **and** with the expected rule | Code (`scripts/run_all.py` compares with the case file) | T1–T5 |
+| E2 | No false alarms on correct mechanisms | User: a false alarm teaches a wrong rule; expert: these are textbook solutions; AC5 | 0 false alarms: 100% of correct cases return pass | Code | T6–T12 (textbook), T14 |
+| E3 | Says "unsure" on out-of-scope chemistry instead of guessing | The thing: a rule checker cannot judge chemistry it does not cover; AC8 | 100% of out-of-scope cases return unsure | Code | T17, T18 |
+| E4 | Catches errors that are balanced but chemically wrong | Expert (course): skipped rearrangements and reversed roles are common exam errors; AC6, AC7 | 100% of these cases flagged at the expected step. **Not built in this version, so expected to fail** | Code | T13, T15, T16 |
+| E5 | Hint does not give away the answer | User/teaching value; AC9 | No failure message contains any species SMILES from a later step, or text from the case's reference mechanism | Code (string check over every failure message) | every case that fails |
+| E6 | Hint is usable | User: the student has to know where to look | Every failure message names the step number and the rule in plain words (code check). Whether the wording is clear to a student can only be judged by a person, and is listed as pending | Code + person (pending: Raphael) | every case that fails |
+| E7 | Same input, same verdict | The thing: a checker that changes its answer cannot be trusted | 100% identical JSON output across 2 runs of every case | Code | T1–T18 |
+| E8 | Fast enough for self-study | User: quick feedback while working a problem set | Each case returns in under 2 s on a laptop (wall clock, including Python start-up) | Code (timing) | T1–T18 |
+| E9 | No cost or account needed | User: a student at 11 PM has no API key | $0 per check; runs from a fresh clone with the commands in README "How to run", no keys or environment variables | Person/agent: fresh-clone run, output recorded | – |
+| E10 | Adds value over the answer-key baseline | The thing: the tool must do something the student cannot already do | Locates the error step in more of T1–T5 than the answer-key baseline, and the baseline misses at least the cases where only an intermediate step is wrong | Code (baseline in `scripts/evaluate.py`) | T1–T18 |
+
+**Weighing.** E2 (no false alarms) and E5 (no answer leak) count most: a tool that calls a correct textbook mechanism wrong, or hands over the answer, does harm. E1 is next. E4 is a known gap in this version and is reported as a failure, not dropped. E8 and E9 matter to the user, but only as thresholds.
+
+**Repeat runs.** The checker is deterministic (no model, no randomness), so E7 checks this with two runs instead of averaging over many.
+
+### Rules for results
+
 - A result counts only if its file records: the input, the commit it ran against, and the raw output.
 - Score = cases where the tool's verdict matches the expected verdict, reported with the failures listed, not just the pass rate.
 - Failed and blocked cases stay in `results/` and are written up in a GitHub issue (what was tried, what happened, what was learned).
 - A passing run does not prove the tool is right. Compare against the textbook answer, and spot-check explanations myself.
+- Standards are not lowered after results are seen. Case files are not edited to make a case pass.
 
 ## Stretch goals (kept visible, not quietly dropped)
 
@@ -93,3 +127,4 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 | 2026-12-01 | Added a code scope check before the per-step checks: radical/pericyclic keywords in conditions or arrows give unsure | [#3](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/3): the radical rule called an out-of-scope radical mechanism (T18) an error instead of unsure (AC8). Raphael chose "scope check first". The keyword list was checked against T1 to T18 and matches only T18, which Claude wrote, so it is not yet tested on independent input |
 | 2026-12-01 | Scope of this version changed to a rule-based checker (atoms, charge, valence, unexpected radicals, out-of-scope keyword screen). AC6 and AC7 marked "not built in this version"; AC8 marked partly covered (T18). T13 to T17 kept unchanged as documented known gaps. AI reasoned check moved to Stretch goals | Raphael decided not to use an API key; the reasoned check could never run, so every case that needed it was blocked ([#4](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/4), closed as dropped by choice) |
 | 2026-12-01 | Removed `orgo_checker/reasoned.py`, the `--checks full` mode, and the `anthropic` dependency instead of keeping them as an optional mode | An optional mode that cannot be tested without a key would make the project harder to run and explain. The code stays in git history (commit 5a3fa95); earlier `*_full*.md` results stay in `results/` |
+| 2026-12-01 | Added the Evaluation section: the seven questions, criteria E1–E10 with sources, standards, graders, two baselines (answer-key check, always-pass), weighing. Committed before the evaluation run | [#5](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/5): SPEC had no standards or baseline (rubric items 5–7) |
