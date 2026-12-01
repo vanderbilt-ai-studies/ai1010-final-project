@@ -24,7 +24,7 @@ Orgo Mechanism Checker: checks a student's organic chemistry mechanism step by s
 - Run tests with: `.venv/bin/python -m pytest`
 - Test cases are YAML files in `tests/cases/`; format in `tests/README.md`.
 - Check one case: `.venv/bin/python -m orgo_checker tests/cases/T1.yaml`
-- Record a result: `.venv/bin/python scripts/run_case.py tests/cases/T1.yaml` (needs a clean working tree; writes `results/<date>_<case>_deterministic.md`).
+- Record a result: `.venv/bin/python scripts/run_case.py tests/cases/T1.yaml [deterministic|full]` (needs a clean working tree; writes `results/<date>_<case>_<mode>.md`). `full` needs `ANTHROPIC_API_KEY` set or the run is recorded as BLOCKED.
 - Keep secrets (API keys) out of the repo. Use environment variables and `.gitignore`.
 
 ## Disclosure

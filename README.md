@@ -29,7 +29,7 @@ A tool that checks an organic chemistry reaction mechanism one arrow-pushing ste
 
 **What expertise I bring.** I am currently taking Organic Chemistry and Organic Chemistry Lab (Fall 2026), so I know the mistakes students actually make and can judge whether the tool's feedback is right.
 
-## How it works (planned)
+## How it works
 
 1. Student enters a starting material, reagents/conditions, and each mechanism step.
 2. Deterministic checks run first: atom balance, charge balance, valence limits.
@@ -40,19 +40,20 @@ See `SPEC.md` for the full specification and acceptance criteria.
 
 ## How to run
 
-Only the deterministic checks (atoms, charge, valence, radicals) exist so far.
-
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m orgo_checker tests/cases/T1.yaml   # check one case, prints JSON
-.venv/bin/python -m pytest                             # unit tests + case-file checks
+.venv/bin/python -m orgo_checker tests/cases/T1.yaml                 # deterministic checks only, prints JSON
+.venv/bin/python -m orgo_checker --checks full tests/cases/T1.yaml   # deterministic + reasoned (AI) check
+.venv/bin/python -m pytest                                           # unit tests (no API calls)
 ```
+
+The reasoned check calls the Anthropic API (`claude-opus-5-5`) and reads the key only from the `ANTHROPIC_API_KEY` environment variable. Without it, any step that needs the reasoned check comes back `blocked`, not passed. Don't put the key in the repo. `.env` files are ignored by git.
 
 ## Evidence in this repo
 
 - `SPEC.md`: working specification; each revision links the issue or result that caused it
 - `CLAUDE.md`: instructions given to the coding agent
-- `tests/`: 12 mechanism cases with expected outcomes (T1 to T5 wrong mechanisms, T6 to T12 correct mechanisms from the textbook)
+- `tests/`: 18 mechanism cases with expected outcomes (T1 to T5 deterministic errors, T6 to T12 correct textbook mechanisms, T13 to T18 reasoned-check and out-of-scope cases)
 - `results/`: raw outputs; each file names its inputs and the commit it ran against
 - GitHub issues: decisions, failures, and blocked work
 
@@ -60,8 +61,16 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 This project is built with Claude Code. The AI drafts and runs code; I make the decisions, check results against chemistry I can verify myself, and record what worked and what didn't. Test problems are adapted from my Organic Chemistry textbook and problem sets, with the chapter or problem set cited for each case in `tests/`. Reference answers come from those sources, not from the AI.
 
-Textbook: *Organic Chemistry*, 5e (read on Kortext). Cases T6 to T12 are taken from specific problems and solutions in it (cited in each case file) and marked `source.status: confirmed`. Exception: T1 to T5 were drafted by Claude Code as standard SN1/SN2/E1 problems with deliberate errors. They cite a textbook section (7.3 or 7.9) and stay `unconfirmed` until I check the exact pages.
+Textbook: *Organic Chemistry*, 5e (read on Kortext). Cases T6 to T12 are taken from specific problems and solutions in it (cited in each case file) and marked `source.status: confirmed`. Exception: T1 to T5 were drafted by Claude Code as standard SN1/SN2/E1 problems with deliberate errors. They cite a textbook section (7.3 or 7.9) and stay `unconfirmed` until I check the exact pages. T13 to T18 (AC6 to AC8) were also written by Claude Code as deliberate test cases. They are not from the textbook and are marked `unconfirmed`.
+
+The reasoned check itself uses an AI model (Claude, through the Anthropic API) to judge each step. Its verdicts are only as good as the recorded runs in `results/` show.
 
 ## Status
 
-Early build. The deterministic checker (atoms, charge, valence, radicals) is built and matched the expected verdict on all 12 cases (`results/2026-12-01_T*_deterministic.md`): it caught the planted error at the right step in T1 to T5 (AC1 to AC4) and raised no false alarm on the seven correct textbook mechanisms T6 to T12 (AC5). T1 to T5 sources are not yet confirmed. Stereochemistry is not checked, the reasoned (arrow-pushing) check is not built, and AC6 to AC8 have no test cases yet. Nothing beyond that should be read as working until a result file shows it.
+Early build.
+
+- **Deterministic checks** (atoms, charge, valence, radicals): built. They matched the expected verdict on T1 to T12 (`results/2026-12-01_T*_deterministic.md`). They caught the planted error at the right step in T1 to T5 (AC1 to AC4) and raised no false alarm on the seven correct textbook mechanisms T6 to T12 (AC5). As expected, they do not catch T13, T15, T16, or T17, which need the reasoned check. On T18 (an out-of-scope radical mechanism) they wrongly report an error instead of "unsure" (issue #3).
+- **Reasoned (AI) check:** code is built and unit-tested without API calls, but it has **not been run against the API yet**. No `ANTHROPIC_API_KEY` was set, so every full run that reached it is recorded as BLOCKED (`results/2026-12-01_T*_full.md`, issue #4). AC6 to AC8 are therefore untested.
+- T1 to T5 and T13 to T18 sources are unconfirmed. Stereochemistry is not checked.
+
+Nothing beyond that should be read as working until a result file shows it.
