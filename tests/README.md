@@ -27,7 +27,7 @@ expected:
   first_failing_step: 1             # or "none"
   verdict: fail                     # optional: pass | fail | unsure (default: fail if a step is given, else pass)
   rule_broken: atom_balance         # deterministic: atom_balance | charge_balance | valence | radical
-                                    # reasoned: missed_rearrangement | reversed_roles | poor_leaving_group |
+                                    # needs reasoning (not built in this version): missed_rearrangement | reversed_roles | poor_leaving_group |
                                     #   unstable_intermediate | wrong_proton_transfer | wrong_site | other
                                     # or none
   explanation: "..."                # what a correct hint should point at (not the full answer)
@@ -42,14 +42,15 @@ Textbook: *Organic Chemistry*, 5e (read on Kortext).
 
 - **T1 to T5** (wrong mechanisms, AC1 to AC4): standard first-semester reactions drafted by Claude Code with deliberate errors inserted. They cite the textbook section only (7.3 or 7.9) and stay `unconfirmed` until Raphael checks the exact pages.
 - **T6 to T12** (correct mechanisms, AC5): taken by Raphael from specific textbook problems and solutions (cited in each file) and `confirmed`. Expected result for each is no failing step.
-- **T13 to T18** (AC6 to AC8): written by Claude Code as deliberate test cases, **not** from the textbook, and `unconfirmed`. T13 (missed hydride shift), T15 and T16 (reversed roles) can only be caught by the reasoned check; T14 is T13's correct control; T17 and T18 are out of scope and expect `unsure`.
+- **T13 to T18** (AC6 to AC8): written by Claude Code as deliberate test cases, **not** from the textbook, and `unconfirmed`. T13 (missed hydride shift), T15 and T16 (reversed roles) need chemical reasoning, which this rule-based version does not do, so they are kept as documented known gaps with their expected results unchanged. T14 is T13's correct control. T17 and T18 are out of scope and expect `unsure`; the keyword scope screen catches T18 but not T17.
 
 ## Running
 
 ```bash
-.venv/bin/python -m pytest
+.venv/bin/python -m pytest              # unit tests
+.venv/bin/python scripts/run_all.py     # every T-case: expected vs actual
 ```
 
 - `test_case_files.py` checks that each case file is complete and that its SMILES parse.
-- `test_deterministic.py` unit-tests each deterministic rule on small hand-made inputs.
-- The T-cases themselves are run with `scripts/run_case.py`, which writes the raw output to `results/`. They are not asserted in pytest, so a case that doesn't match shows up as a recorded MISMATCH, not a silently edited test.
+- `test_deterministic.py` unit-tests each rule on small hand-made inputs; `test_scope.py` tests the scope screen; `test_runner.py` tests how results are labelled.
+- The T-cases themselves are run with `scripts/run_all.py` (`--record` writes the raw output to `results/` and `results/SUMMARY.md`). They are not asserted in pytest, so a case that doesn't match shows up as a recorded MISMATCH or NOT CAUGHT, not a silently edited test.
