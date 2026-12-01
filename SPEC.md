@@ -26,7 +26,7 @@ Working document. Every revision should link the issue, result, or consult decis
 ## Inputs, sources, assumptions, environment
 
 - Input format: typed text and SMILES (drawing input is a stretch goal, not required).
-- Chemistry coverage (initial): SN1, SN2, E1, E2, acid/base proton transfer, carbonyl addition. Anything else is out of scope until added here.
+- Chemistry coverage (initial): SN1, SN2, E1, E2, acid/base proton transfer, carbonyl addition, electrophilic addition to alkenes. Anything else is out of scope until added here.
 - Assumes the student's starting material and conditions are entered correctly.
 - Test problems are adapted from my Organic Chemistry textbook and problem sets. Each case in `tests/` records its source (chapter or problem set), and the reference answer comes from that source.
 
@@ -47,10 +47,10 @@ Each criterion is an observable check, linked to cases in `tests/`.
 | AC2 | Detects a charge-balance error at the step where it happens | T3 |
 | AC3 | Flags an impossible valence (e.g., 5 bonds to carbon) | T4 |
 | AC4 | Stops at the **first** wrong step, even if later steps are also wrong | T5 |
-| AC5 | Accepts a correct SN2, SN1, E1, and E2 mechanism without false alarms | T6 to T9 |
-| AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | T10 |
-| AC7 | Flags an arrow from the wrong nucleophile/electrophile (reversed roles) | T11 |
-| AC8 | Says "unsure" instead of guessing on out-of-scope input | T12 |
+| AC5 | Accepts a correct SN2, SN1, E1, and E2 mechanism without false alarms | T6 to T12 (T9 is electrophilic addition, T12 is SN1 with a correct hydride shift) |
+| AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | not written yet |
+| AC7 | Flags an arrow from the wrong nucleophile/electrophile (reversed roles) | not written yet |
+| AC8 | Says "unsure" instead of guessing on out-of-scope input | not written yet |
 | AC9 | Does not reveal the full correct mechanism unless asked | all failing cases |
 
 Case template (`tests/`): name, source, starting material, conditions, student mechanism steps, expected first-failing step (or "none"), expected rule broken.
@@ -82,3 +82,5 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 | 2026-12-01 | Each step is compared to the previous step, not the starting mixture | [#2](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/2): T5 only tests AC4 with previous-step comparison |
 | 2026-12-01 | Checks run in a fixed order (atoms, charge, valence, unexpected radical); only the first failing rule at the first failing step is reported | [#2](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/2): T3/T5 break more than one rule in one step |
 | 2026-12-01 | An unexpected radical in an ionic mechanism counts as an error | [#2](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/2): T3/T5 encode a forgotten charge as a radical |
+| 2026-12-01 | Added electrophilic addition to alkenes to Chemistry coverage | Textbook (Organic Chemistry, 5e) Problem 8.99 is a worked electrophilic-addition mechanism, used as test case T9 |
+| 2026-12-01 | AC table, Test cases column only: AC5 now lists T6 to T12; AC6, AC7, AC8 marked "not written yet". Criterion wording unchanged | The textbook-sourced T10 to T12 are correct mechanisms (AC5), so the IDs the draft table had reserved for AC6 to AC8 are now used |
