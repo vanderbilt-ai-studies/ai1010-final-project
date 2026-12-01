@@ -19,8 +19,10 @@ Orgo Mechanism Checker: checks a student's organic chemistry mechanism step by s
 
 ## Conventions
 
-- Language and tooling: not chosen yet. The agent picks a stack when it sets up the project (Python with RDKit is a reasonable fit for the deterministic checks). Record the choice here and in a GitHub issue with the reason.
-- Run tests with: _fill in once the stack is chosen._
+- Language and tooling: Python 3.9+ with RDKit (deterministic checks), PyYAML (case files), pytest. Pinned in `requirements.txt`. Reason recorded in issue #1.
+- Set up with: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
+- Run tests with: `.venv/bin/python -m pytest`
+- Test cases are YAML files in `tests/cases/`; format in `tests/README.md`.
 - Keep secrets (API keys) out of the repo. Use environment variables and `.gitignore`.
 
 ## Disclosure

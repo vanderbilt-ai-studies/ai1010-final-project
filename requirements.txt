@@ -1,0 +1,4 @@
+# Python 3.9+ (developed on 3.9.6, macOS)
+rdkit==2025.9.2
+PyYAML==6.0.3
+pytest==8.4.2
