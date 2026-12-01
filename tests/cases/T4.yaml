@@ -3,7 +3,7 @@ name: "SN2 of bromomethane with hydroxide; transition state drawn as a five-bond
 acceptance_criteria: [AC3, AC9]
 mechanism_type: SN2
 source:
-  citation: "TODO: textbook chapter / problem set (SN2 reactions)"
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Section 7.3 (The SN2 Mechanism)"
   status: unconfirmed
 starting_materials: ["CBr"]
 conditions: "NaOH, H2O"

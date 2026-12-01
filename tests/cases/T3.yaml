@@ -3,7 +3,7 @@ name: "SN1 methanolysis of tert-butyl bromide; bromide drawn without its negativ
 acceptance_criteria: [AC2, AC9]
 mechanism_type: SN1
 source:
-  citation: "TODO: textbook chapter / problem set (SN1 solvolysis)"
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Section 7.9 (Unimolecular Reactions: SN1 and E1)"
   status: unconfirmed
 starting_materials: ["CC(C)(C)Br"]
 conditions: "CH3OH, heat"

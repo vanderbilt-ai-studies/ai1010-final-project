@@ -3,7 +3,7 @@ name: "SN1 hydrolysis of tert-butyl bromide; atom error appears at step 2"
 acceptance_criteria: [AC1, AC9]
 mechanism_type: SN1
 source:
-  citation: "TODO: textbook chapter / problem set (SN1 reactions)"
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Section 7.9 (Unimolecular Reactions: SN1 and E1)"
   status: unconfirmed
 starting_materials: ["CC(C)(C)Br"]
 conditions: "H2O, heat"

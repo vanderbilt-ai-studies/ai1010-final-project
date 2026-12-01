@@ -3,7 +3,7 @@ name: "E1 dehydration of tert-butanol; charge errors at step 2 and step 3, repor
 acceptance_criteria: [AC4, AC9]
 mechanism_type: E1
 source:
-  citation: "TODO: textbook chapter / problem set (E1 / alcohol dehydration)"
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Section 7.9 (Unimolecular Reactions: SN1 and E1)"
   status: unconfirmed
 starting_materials: ["CC(C)(C)O"]
 conditions: "H3O+ (catalytic acid), heat"
