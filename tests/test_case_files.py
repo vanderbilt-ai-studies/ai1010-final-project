@@ -22,8 +22,14 @@ REQUIRED = [
 ]
 MECHANISM_TYPES = {
     "SN1", "SN2", "E1", "E2", "proton_transfer", "carbonyl_addition", "electrophilic_addition",
+    "out_of_scope",  # deliberately outside SPEC coverage (AC8 cases)
 }
-RULES = {"atom_balance", "charge_balance", "valence", "radical", "none"}
+DETERMINISTIC_RULES = {"atom_balance", "charge_balance", "valence", "radical"}
+REASONED_RULES = {
+    "missed_rearrangement", "reversed_roles", "poor_leaving_group",
+    "unstable_intermediate", "wrong_proton_transfer", "wrong_site", "other",
+}
+RULES = DETERMINISTIC_RULES | REASONED_RULES | {"none"}
 
 
 def load(path):
@@ -39,7 +45,7 @@ def parses(smiles):
 
 def test_cases_exist():
     ids = {load(p)["id"] for p in CASE_FILES}
-    assert {f"T{i}" for i in range(1, 13)} <= ids
+    assert {f"T{i}" for i in range(1, 19)} <= ids
 
 
 @pytest.mark.parametrize("path", CASE_FILES, ids=lambda p: p.stem)
@@ -65,6 +71,9 @@ def test_case_template(path):
     fs = exp["first_failing_step"]
     assert fs == "none" or (isinstance(fs, int) and 1 <= fs <= len(steps))
     assert (fs == "none") == (exp["rule_broken"] == "none")
+    verdict = exp.get("verdict", "pass" if fs == "none" else "fail")
+    assert verdict in {"pass", "fail", "unsure"}
+    assert (verdict == "fail") == (fs != "none")
     assert exp.get("explanation")
 
 

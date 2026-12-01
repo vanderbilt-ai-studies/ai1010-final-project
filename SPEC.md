@@ -48,9 +48,9 @@ Each criterion is an observable check, linked to cases in `tests/`.
 | AC3 | Flags an impossible valence (e.g., 5 bonds to carbon) | T4 |
 | AC4 | Stops at the **first** wrong step, even if later steps are also wrong | T5 |
 | AC5 | Accepts a correct SN2, SN1, E1, E2, or electrophilic-addition-to-alkene mechanism without false alarms | T6 to T12 (T9 is electrophilic addition; T12 is SN1 with a correct hydride shift) |
-| AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | not written yet |
-| AC7 | Flags an arrow from the wrong nucleophile/electrophile (reversed roles) | not written yet |
-| AC8 | Says "unsure" instead of guessing on out-of-scope input | not written yet |
+| AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | T13 (T14 and T12 are correct-shift controls) |
+| AC7 | Flags an arrow from the wrong nucleophile/electrophile (reversed roles) | T15, T16 |
+| AC8 | Says "unsure" instead of guessing on out-of-scope input | T17, T18 |
 | AC9 | Does not reveal the full correct mechanism unless asked | all failing cases |
 
 Case template (`tests/`): name, source, starting material, conditions, student mechanism steps, expected first-failing step (or "none"), expected rule broken.
@@ -85,3 +85,4 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 | 2026-12-01 | Added electrophilic addition to alkenes to Chemistry coverage | Textbook (Organic Chemistry, 5e) Problem 8.99 is a worked electrophilic-addition mechanism, used as test case T9 |
 | 2026-12-01 | AC table, Test cases column only: AC5 now lists T6 to T12; AC6, AC7, AC8 marked "not written yet". Criterion wording unchanged | The textbook-sourced T10 to T12 are correct mechanisms (AC5), so the IDs the draft table had reserved for AC6 to AC8 are now used |
 | 2026-12-01 | AC5 wording now includes electrophilic addition to alkenes | T9 (textbook Problem 8.99) is an electrophilic addition listed under AC5, but AC5 only named SN2/SN1/E1/E2; coverage was already widened to include it |
+| 2026-12-01 | AC6 to AC8 test cases assigned (T13 to T18) | New AI-written cases; T13 uses 2-bromo-3-methylbutane because on the T12 substrate skipping the shift is not an error (tertiary to tertiary) |

@@ -9,7 +9,8 @@ name, source, starting material, conditions, student mechanism steps, expected f
 id: T1
 name: short description
 acceptance_criteria: [AC1]          # SPEC.md criteria this case checks
-mechanism_type: SN2                 # SN1, SN2, E1, E2, proton_transfer, carbonyl_addition, electrophilic_addition
+mechanism_type: SN2                 # SN1, SN2, E1, E2, proton_transfer, carbonyl_addition, electrophilic_addition,
+                                    # or out_of_scope (AC8 cases)
 source:
   citation: "..."                   # textbook chapter / problem set
   status: unconfirmed | confirmed   # "confirmed" only after Raphael checks it against the source
@@ -24,7 +25,11 @@ steps:                              # the STUDENT's mechanism, in order
     species: "CO.[Br-]"             # every species present after this step
 expected:
   first_failing_step: 1             # or "none"
-  rule_broken: atom_balance         # atom_balance | charge_balance | valence | radical | none
+  verdict: fail                     # optional: pass | fail | unsure (default: fail if a step is given, else pass)
+  rule_broken: atom_balance         # deterministic: atom_balance | charge_balance | valence | radical
+                                    # reasoned: missed_rearrangement | reversed_roles | poor_leaving_group |
+                                    #   unstable_intermediate | wrong_proton_transfer | wrong_site | other
+                                    # or none
   explanation: "..."                # what a correct hint should point at (not the full answer)
 reference_mechanism: "..."          # the correct mechanism, for graders only (AC9: never shown unasked)
 ```
@@ -37,6 +42,7 @@ Textbook: *Organic Chemistry*, 5e (read on Kortext).
 
 - **T1 to T5** (wrong mechanisms, AC1 to AC4): standard first-semester reactions drafted by Claude Code with deliberate errors inserted. They cite the textbook section only (7.3 or 7.9) and stay `unconfirmed` until Raphael checks the exact pages.
 - **T6 to T12** (correct mechanisms, AC5): taken by Raphael from specific textbook problems and solutions (cited in each file) and `confirmed`. Expected result for each is no failing step.
+- **T13 to T18** (AC6 to AC8): written by Claude Code as deliberate test cases, **not** from the textbook, and `unconfirmed`. T13 (missed hydride shift), T15 and T16 (reversed roles) can only be caught by the reasoned check; T14 is T13's correct control; T17 and T18 are out of scope and expect `unsure`.
 
 ## Running
 
