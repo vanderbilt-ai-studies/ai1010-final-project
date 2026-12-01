@@ -40,4 +40,6 @@ T1 to T5 are standard first-semester reactions (SN1, SN2, E1 on methyl/tert-buty
 .venv/bin/python -m pytest
 ```
 
-`test_case_files.py` only checks that each case file is complete and that its SMILES parse. It does **not** run the mechanism checker, which does not exist yet.
+- `test_case_files.py` checks that each case file is complete and that its SMILES parse.
+- `test_deterministic.py` unit-tests each deterministic rule on small hand-made inputs.
+- The T-cases themselves are run with `scripts/run_case.py`, which writes the raw output to `results/`. They are not asserted in pytest, so a case that doesn't match shows up as a recorded MISMATCH, not a silently edited test.
