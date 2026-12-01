@@ -64,6 +64,10 @@ def main(case_path, mode="deterministic"):
 
     now = datetime.datetime.now().astimezone()
     out_path = ROOT / "results" / f"{now:%Y-%m-%d}_{case['id']}_{mode}.md"
+    run = 2
+    while out_path.exists():  # never overwrite an earlier result; add _run2, _run3, ...
+        out_path = ROOT / "results" / f"{now:%Y-%m-%d}_{case['id']}_{mode}_run{run}.md"
+        run += 1
     scope = ("Only the deterministic checks ran. The reasoned (arrow-pushing) check was not included in this run."
              if mode == "deterministic" else
              "Deterministic checks, then the reasoned check (only for steps that pass the deterministic checks).")
