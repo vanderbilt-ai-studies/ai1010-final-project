@@ -15,7 +15,7 @@ A tool that checks an organic chemistry reaction mechanism one arrow-pushing ste
 
 ## Ambition
 
-**What it will make possible.** A student working a mechanism problem set at 11 PM has no one to ask. Answer keys show the final mechanism but not *why a specific step was wrong*. This tool lets a student type or paste their mechanism, step by step, and get back feedback on the first step that breaks the rules, such as a nucleophile attacking the wrong atom, an arrow that doesn't conserve charge, or a carbocation rearrangement that was skipped.
+**What it will make possible.** A student working a mechanism problem set at 11 PM has no one to ask. Answer keys show the final mechanism but not *why a specific step was wrong*. This tool will let a student type or paste their mechanism, step by step, and get back feedback on the first step that breaks the rules, such as a nucleophile attacking the wrong atom, an arrow that doesn't conserve charge, or a carbocation rearrangement that was skipped.
 
 **Who it is for.** A student in a first-year organic chemistry course (e.g., an Organic Chemistry I student working problem sets and preparing for exams).
 

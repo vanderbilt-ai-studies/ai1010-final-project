@@ -14,7 +14,10 @@ Working document. Every revision should link the issue, result, or consult decis
    - starting material(s) and reagents/conditions, as text or SMILES
    - an ordered list of mechanism steps, each with the resulting species (SMILES) and a short description of the arrows (e.g., "lone pair on O attacks carbonyl C")
 2. **Checks, run per step, in order:**
-   - **Deterministic (code):** atoms balance, charge balances, no impossible valences.
+   - **Deterministic (code):** atoms balance, charge balances, no impossible valences, no unexpected radicals.
+     - Each step is compared to the **previous** step (step 1 is compared to the starting mixture), not to the starting mixture.
+     - The checks run in a fixed order: atom balance, charge balance, valence, unexpected radical. Only the **first** rule that fails is reported at the first failing step.
+     - An unexpected radical (an unpaired electron) counts as an error, because all mechanisms in scope are ionic (polar).
    - **Reasoned (AI):** is the arrow pushing sensible for these conditions (nucleophile/electrophile roles, leaving group quality, carbocation stability and rearrangements, proton transfer logic)?
 3. **Output.** Stop at the **first** failing step. Say which step, which rule was broken, and a hint toward the fix. Do **not** print the full correct mechanism unless the student asks for it.
 4. **If every step passes,** say so and list which checks ran. Do not say the mechanism is "correct" beyond what the checks cover.
@@ -76,3 +79,6 @@ Case template (`tests/`): name, source, starting material, conditions, student m
 | Date | Change | Caused by |
 |---|---|---|
 | 2026-12-01 | Initial draft | Project start |
+| 2026-12-01 | Each step is compared to the previous step, not the starting mixture | [#2](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/2): T5 only tests AC4 with previous-step comparison |
+| 2026-12-01 | Checks run in a fixed order (atoms, charge, valence, unexpected radical); only the first failing rule at the first failing step is reported | [#2](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/2): T3/T5 break more than one rule in one step |
+| 2026-12-01 | An unexpected radical in an ionic mechanism counts as an error | [#2](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/2): T3/T5 encode a forgotten charge as a radical |
