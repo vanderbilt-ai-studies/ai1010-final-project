@@ -32,6 +32,15 @@ Working document. Every revision should link the issue, result, or consult decis
 - Assumes the student's starting material and conditions are entered correctly.
 - Test problems are adapted from my Organic Chemistry textbook and problem sets. Each case in `tests/` records its source (chapter or problem set), and the reference answer comes from that source.
 
+### Sources: why each was chosen and what was checked
+
+| Source | Why it was chosen | What was checked | Still missing or assumed |
+|---|---|---|---|
+| Textbook: Klein & Starkey, *Organic Chemistry* 5e (Wiley 2025, ISBN 978-1-394-18937-3), read on Kortext | It is my course textbook, so its problems are the realistic tasks a student would check | Identity: the section titles Raphael gave for 7.3 and 7.9 match the publisher's table of contents exactly, which also gives 7.3 pp. 335–342 and 7.9 pp. 361–370. Content: T6–T12 come from the cited problems and solutions, taken by Raphael | The AI could not open the book. It has not seen the drawings for T6–T12, so whether T10/T11's starting materials match the drawings rests on Raphael's reading (**assumption**) |
+| RDKit 2025.9.2 | Standard open-source cheminformatics library. It parses SMILES and knows charges, hydrogens and allowed valences, so the rule checks are code, not judgement (CLAUDE.md rule 5) | It caught the five-bond carbon in T4 and accepted all 16 SMILES in `results/2026-12-01_compound_names.md`. Its valence rules allow O²⁻ (T15), which is noted in the case | RDKit's valence rules are taken as correct (**assumption**) |
+| PubChem (NIH) | Independent public database, used to check that each SMILES is the compound the case names | `results/2026-12-01_compound_names.md`: 16 key molecules. 13 names are identical, 2 are synonyms, and 1 (the T6 sulfate with R = CH3) is not in PubChem, so its formula was checked with RDKit | It checks the SMILES, not the book |
+| Claude Code (AI) | Wrote the checker and the AI-written cases | T1–T5 and T13–T18 were written by the AI, and their chemistry was re-checked by the AI (results files and issue #3) | No person has confirmed T1–T5 or T13–T18. They are marked `unconfirmed` (**assumption** that they are chemically right) |
+
 ## Boundaries (what it will not do)
 
 - It does not give a full worked answer by default.
@@ -128,3 +137,5 @@ Planned and tracked in [#5](https://github.com/raphaelreins07-hash/ai1010-final-
 | 2026-12-01 | Scope of this version changed to a rule-based checker (atoms, charge, valence, unexpected radicals, out-of-scope keyword screen). AC6 and AC7 marked "not built in this version"; AC8 marked partly covered (T18). T13 to T17 kept unchanged as documented known gaps. AI reasoned check moved to Stretch goals | Raphael decided not to use an API key; the reasoned check could never run, so every case that needed it was blocked ([#4](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/4), closed as dropped by choice) |
 | 2026-12-01 | Removed `orgo_checker/reasoned.py`, the `--checks full` mode, and the `anthropic` dependency instead of keeping them as an optional mode | An optional mode that cannot be tested without a key would make the project harder to run and explain. The code stays in git history (commit 5a3fa95); earlier `*_full*.md` results stay in `results/` |
 | 2026-12-01 | Added the Evaluation section: the seven questions, criteria E1–E10 with sources, standards, graders, two baselines (answer-key check, always-pass), weighing. Committed before the evaluation run | [#5](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/5): SPEC had no standards or baseline (rubric items 5–7) |
+
+| 2026-12-01 | Added a Sources table: why each source was chosen, what was checked, what is assumed. T1–T5 citations now carry page ranges | [#5](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/5): source judgment. Publisher TOC check and `results/2026-12-01_compound_names.md` |
