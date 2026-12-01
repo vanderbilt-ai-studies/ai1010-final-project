@@ -40,7 +40,13 @@ See `SPEC.md` for the full specification and acceptance criteria.
 
 ## How to run
 
-_TBD. Filled in once the first working version is committed._
+Only the deterministic checks (atoms, charge, valence, radicals) exist so far.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m orgo_checker tests/cases/T1.yaml   # check one case, prints JSON
+.venv/bin/python -m pytest                             # unit tests + case-file checks
+```
 
 ## Evidence in this repo
 
@@ -58,4 +64,4 @@ Exception so far: test cases T1 to T5 (`tests/cases/`) were drafted by Claude Co
 
 ## Status
 
-Proposal stage. Nothing here should be read as working until a result file shows it.
+Early build. The deterministic checker is built and matched the expected verdict on T1 to T5 (`results/2026-12-01_T*_deterministic.md`). Those five cases test only AC1 to AC4, their textbook sources are not yet confirmed, and the reasoned (arrow-pushing) check is not built. Nothing beyond that should be read as working until a result file shows it.
