@@ -52,7 +52,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 - `SPEC.md`: working specification; each revision links the issue or result that caused it
 - `CLAUDE.md`: instructions given to the coding agent
-- `tests/`: textbook-style mechanism cases with expected outcomes
+- `tests/`: 12 mechanism cases with expected outcomes (T1 to T5 wrong mechanisms, T6 to T12 correct mechanisms from the textbook)
 - `results/`: raw outputs; each file names its inputs and the commit it ran against
 - GitHub issues: decisions, failures, and blocked work
 
@@ -60,8 +60,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 This project is built with Claude Code. The AI drafts and runs code; I make the decisions, check results against chemistry I can verify myself, and record what worked and what didn't. Test problems are adapted from my Organic Chemistry textbook and problem sets, with the chapter or problem set cited for each case in `tests/`. Reference answers come from those sources, not from the AI.
 
-Exception so far: test cases T1 to T5 (`tests/cases/`) were drafted by Claude Code as standard textbook-style SN1/SN2/E1 problems with deliberate errors. They are marked `source.status: unconfirmed` until I check them against my textbook and fill in the citation.
+Textbook: *Organic Chemistry*, 5e (read on Kortext). Cases T6 to T12 are taken from specific problems and solutions in it (cited in each case file) and marked `source.status: confirmed`. Exception: T1 to T5 were drafted by Claude Code as standard SN1/SN2/E1 problems with deliberate errors. They cite a textbook section (7.3 or 7.9) and stay `unconfirmed` until I check the exact pages.
 
 ## Status
 
-Early build. The deterministic checker is built and matched the expected verdict on T1 to T5 (`results/2026-12-01_T*_deterministic.md`). Those five cases test only AC1 to AC4, their textbook sources are not yet confirmed, and the reasoned (arrow-pushing) check is not built. Nothing beyond that should be read as working until a result file shows it.
+Early build. The deterministic checker (atoms, charge, valence, radicals) is built and matched the expected verdict on all 12 cases (`results/2026-12-01_T*_deterministic.md`): it caught the planted error at the right step in T1 to T5 (AC1 to AC4) and raised no false alarm on the seven correct textbook mechanisms T6 to T12 (AC5). T1 to T5 sources are not yet confirmed. Stereochemistry is not checked, the reasoned (arrow-pushing) check is not built, and AC6 to AC8 have no test cases yet. Nothing beyond that should be read as working until a result file shows it.
