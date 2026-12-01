@@ -1,0 +1,78 @@
+# SPEC: Orgo Mechanism Checker
+
+Working document. Every revision should link the issue, result, or consult decision that caused it (see Change log).
+
+## User and need
+
+**User:** a student in a first-year organic chemistry course.
+**Need:** feedback on *where* a mechanism they worked out goes wrong, not just that it is wrong.
+**Success looks like:** the student reads the feedback on their first wrong step, understands the rule they broke, and can fix it without being shown the full answer.
+
+## Intended behavior
+
+1. **Input.** The student provides:
+   - starting material(s) and reagents/conditions, as text or SMILES
+   - an ordered list of mechanism steps, each with the resulting species (SMILES) and a short description of the arrows (e.g., "lone pair on O attacks carbonyl C")
+2. **Checks, run per step, in order:**
+   - **Deterministic (code):** atoms balance, charge balances, no impossible valences.
+   - **Reasoned (AI):** is the arrow pushing sensible for these conditions (nucleophile/electrophile roles, leaving group quality, carbocation stability and rearrangements, proton transfer logic)?
+3. **Output.** Stop at the **first** failing step. Say which step, which rule was broken, and a hint toward the fix. Do **not** print the full correct mechanism unless the student asks for it.
+4. **If every step passes,** say so and list which checks ran. Do not say the mechanism is "correct" beyond what the checks cover.
+5. **If the tool is unsure,** say it is unsure and which part it could not verify.
+
+## Inputs, sources, assumptions, environment
+
+- Input format: typed text and SMILES (drawing input is a stretch goal, not required).
+- Chemistry coverage (initial): SN1, SN2, E1, E2, acid/base proton transfer, carbonyl addition. Anything else is out of scope until added here.
+- Assumes the student's starting material and conditions are entered correctly.
+- Test problems are adapted from my Organic Chemistry textbook and problem sets. Each case in `tests/` records its source (chapter or problem set), and the reference answer comes from that source.
+
+## Boundaries (what it will not do)
+
+- It does not give a full worked answer by default.
+- It does not claim to verify stereochemistry, kinetics, or yields (unless added to this spec with tests).
+- It does not read hand-drawn images in the first version.
+- It is a study aid and is not a substitute for a professor, TA, or textbook.
+
+## Acceptance criteria
+
+Each criterion is an observable check, linked to cases in `tests/`.
+
+| ID | Criterion | Test cases |
+|---|---|---|
+| AC1 | Detects an atom-count mismatch at the step where it happens | T1, T2 |
+| AC2 | Detects a charge-balance error at the step where it happens | T3 |
+| AC3 | Flags an impossible valence (e.g., 5 bonds to carbon) | T4 |
+| AC4 | Stops at the **first** wrong step, even if later steps are also wrong | T5 |
+| AC5 | Accepts a correct SN2, SN1, E1, and E2 mechanism without false alarms | T6 to T9 |
+| AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | T10 |
+| AC7 | Flags an arrow from the wrong nucleophile/electrophile (reversed roles) | T11 |
+| AC8 | Says "unsure" instead of guessing on out-of-scope input | T12 |
+| AC9 | Does not reveal the full correct mechanism unless asked | all failing cases |
+
+Case template (`tests/`): name, source, starting material, conditions, student mechanism steps, expected first-failing step (or "none"), expected rule broken.
+
+## Evaluation (how we judge results)
+
+- A result counts only if its file records: the input, the commit it ran against, and the raw output.
+- Score = cases where the tool's verdict matches the expected verdict, reported with the failures listed, not just the pass rate.
+- Failed and blocked cases stay in `results/` and are written up in a GitHub issue (what was tried, what happened, what was learned).
+- A passing run does not prove the tool is right. Compare against the textbook answer, and spot-check explanations myself.
+
+## Stretch goals (kept visible, not quietly dropped)
+
+- Image input of a hand-drawn mechanism
+- Stereochemistry checks
+- Competing-pathway reasoning (SN2 vs. E2 given conditions)
+
+## Open questions
+
+- Which chapters/problem sets will `tests/` cases come from, and how much can be reproduced versus paraphrased (cite the source and keep cases short)?
+- Best input format for arrows that is still easy for a student to type.
+- How reliable is the reasoned check by itself, compared to with deterministic checks first?
+
+## Change log
+
+| Date | Change | Caused by |
+|---|---|---|
+| 2026-12-01 | Initial draft | Project start |
