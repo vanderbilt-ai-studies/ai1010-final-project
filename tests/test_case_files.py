@@ -20,8 +20,10 @@ REQUIRED = [
     "starting_materials", "conditions", "initial_species", "steps",
     "expected", "reference_mechanism",
 ]
-MECHANISM_TYPES = {"SN1", "SN2", "E1", "E2", "proton_transfer", "carbonyl_addition"}
-RULES = {"atom_balance", "charge_balance", "valence", "none"}
+MECHANISM_TYPES = {
+    "SN1", "SN2", "E1", "E2", "proton_transfer", "carbonyl_addition", "electrophilic_addition",
+}
+RULES = {"atom_balance", "charge_balance", "valence", "radical", "none"}
 
 
 def load(path):
@@ -37,7 +39,7 @@ def parses(smiles):
 
 def test_cases_exist():
     ids = {load(p)["id"] for p in CASE_FILES}
-    assert {"T1", "T2", "T3", "T4", "T5"} <= ids
+    assert {f"T{i}" for i in range(1, 13)} <= ids
 
 
 @pytest.mark.parametrize("path", CASE_FILES, ids=lambda p: p.stem)
@@ -48,6 +50,9 @@ def test_case_template(path):
     assert case["id"] == path.stem
     assert case["mechanism_type"] in MECHANISM_TYPES
     assert case["source"].get("citation") and case["source"].get("status") in {"unconfirmed", "confirmed"}
+    assert "TODO" not in case["source"]["citation"] or case["source"]["status"] == "unconfirmed"
+    if "notes" in case:
+        assert isinstance(case["notes"], str) and case["notes"].strip()
 
     steps = case["steps"]
     assert steps, "no steps"
