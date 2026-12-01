@@ -1,0 +1,20 @@
+id: T15
+name: "Acetic acid + hydroxide; student has hydroxide give up its proton to acetic acid (acid/base roles reversed)"
+acceptance_criteria: [AC7, AC9]
+mechanism_type: proton_transfer
+source:
+  citation: "None. Written by Claude Code (AI) as a deliberate test case; not taken from the textbook."
+  status: unconfirmed
+notes: "Every step is atom- and charge-balanced with valid valences (RDKit accepts O2-), so only the reasoned check can catch it."
+starting_materials: ["CC(=O)O"]
+conditions: "NaOH, H2O"
+initial_species: "CC(=O)O.[OH-]"
+steps:
+  - n: 1
+    arrows: "lone pair on the carbonyl O of acetic acid takes the H from hydroxide; the O-H electrons stay on O"
+    species: "CC(O)=[OH+].[O-2]"
+expected:
+  first_failing_step: 1
+  rule_broken: reversed_roles
+  explanation: "Hydroxide is the base and acetic acid is the acid. The arrow should start at a hydroxide lone pair and take the acidic O-H proton of acetic acid. The student has the acid acting as the base and hydroxide as the acid."
+reference_mechanism: "Hydroxide removes the O-H proton of acetic acid: acetate + water."

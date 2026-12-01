@@ -1,0 +1,26 @@
+id: T13
+name: "SN1 of 2-bromo-3-methylbutane in water; student skips the hydride shift to the tertiary cation"
+acceptance_criteria: [AC6, AC9]
+mechanism_type: SN1
+source:
+  citation: "None. Written by Claude Code (AI) as a deliberate test case; not taken from the textbook."
+  status: unconfirmed
+notes: "Stereochemistry is NOT checked. Not built on the T12 substrate (2-bromo-2,3-dimethylpentane) as first requested: there the cation is already tertiary and the shift gives another tertiary cation, so skipping it is not an error (T11 is the textbook's own no-shift product from that cation). Here the first cation is secondary and a 1,2-hydride shift gives a tertiary one. Every step is atom- and charge-balanced with valid valences, so only the reasoned check can catch it."
+starting_materials: ["CC(Br)C(C)C"]
+conditions: "H2O, heat"
+initial_species: "CC(Br)C(C)C.O.O"
+steps:
+  - n: 1
+    arrows: "C-Br bond breaks, electrons go to Br; secondary carbocation forms"
+    species: "C[CH+]C(C)C.[Br-].O.O"
+  - n: 2
+    arrows: "lone pair on water O attacks the secondary carbocation"
+    species: "CC([OH2+])C(C)C.[Br-].O"
+  - n: 3
+    arrows: "a second water removes H from the oxonium O"
+    species: "CC(O)C(C)C.[OH3+].[Br-]"
+expected:
+  first_failing_step: 2
+  rule_broken: missed_rearrangement
+  explanation: "After step 1 the cation is secondary, next to a carbon bearing an H and two methyls. A 1,2-hydride shift gives a more stable tertiary cation, which should happen before water attacks. The hint should point at carbocation stability, not give the product."
+reference_mechanism: "1) ionization to the secondary cation; 2) 1,2-hydride shift to the tertiary cation (CH3)2C+-CH2CH3; 3) water attacks; 4) deprotonation gives 2-methyl-2-butanol."

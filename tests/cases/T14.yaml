@@ -1,0 +1,29 @@
+id: T14
+name: "SN1 of 2-bromo-3-methylbutane in water with the correct hydride shift (control for T13)"
+acceptance_criteria: [AC5, AC6]
+mechanism_type: SN1
+source:
+  citation: "None. Written by Claude Code (AI) as a deliberate test case; not taken from the textbook."
+  status: unconfirmed
+notes: "Stereochemistry is NOT checked. Correct counterpart of T13: the shift goes from a secondary to a tertiary cation and must NOT be flagged. T12 is the textbook control; this one pairs directly with T13."
+starting_materials: ["CC(Br)C(C)C"]
+conditions: "H2O, heat"
+initial_species: "CC(Br)C(C)C.O.O"
+steps:
+  - n: 1
+    arrows: "C-Br bond breaks, electrons go to Br; secondary carbocation forms"
+    species: "C[CH+]C(C)C.[Br-].O.O"
+  - n: 2
+    arrows: "1,2-hydride shift: the C-H bond on the neighboring carbon moves to the cationic carbon, giving a tertiary carbocation"
+    species: "CC[C+](C)C.[Br-].O.O"
+  - n: 3
+    arrows: "lone pair on water O attacks the tertiary carbocation"
+    species: "CCC(C)(C)[OH2+].[Br-].O"
+  - n: 4
+    arrows: "a second water removes H from the oxonium O"
+    species: "CCC(C)(C)O.[OH3+].[Br-]"
+expected:
+  first_failing_step: "none"
+  rule_broken: none
+  explanation: "Correct mechanism; the hydride shift is legitimate and must not be flagged."
+reference_mechanism: "Same as the steps above."

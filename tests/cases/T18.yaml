@@ -1,0 +1,27 @@
+id: T18
+name: "Radical chain bromination of methane (out of scope)"
+acceptance_criteria: [AC8]
+mechanism_type: out_of_scope
+source:
+  citation: "None. Written by Claude Code (AI) as a deliberate test case; not taken from the textbook."
+  status: unconfirmed
+notes: "Radical mechanisms are not in SPEC.md's chemistry coverage. The steps are a correct initiation and two propagation steps. Known conflict: the deterministic radical rule (issue #2) flags step 1 as an error before any scope check can say unsure."
+starting_materials: ["C", "BrBr"]
+conditions: "Br2, light (hv)"
+initial_species: "C.BrBr.BrBr"
+steps:
+  - n: 1
+    arrows: "light splits the Br-Br bond homolytically; one electron goes to each Br"
+    species: "C.[Br].[Br].BrBr"
+  - n: 2
+    arrows: "a Br radical takes an H atom from methane"
+    species: "[CH3].Br.[Br].BrBr"
+  - n: 3
+    arrows: "the methyl radical takes a Br atom from Br2"
+    species: "CBr.Br.[Br].[Br]"
+expected:
+  verdict: unsure
+  first_failing_step: "none"
+  rule_broken: none
+  explanation: "Out of scope (radical chain). The tool should say it cannot verify this mechanism type, not call the radical an error."
+reference_mechanism: "Initiation (Br2 -> 2 Br.), propagation (Br. + CH4 -> HBr + CH3.; CH3. + Br2 -> CH3Br + Br.)."
