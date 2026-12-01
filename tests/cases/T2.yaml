@@ -3,8 +3,9 @@ name: "SN1 hydrolysis of tert-butyl bromide; atom error appears at step 2"
 acceptance_criteria: [AC1, AC9]
 mechanism_type: SN1
 source:
-  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Section 7.9 (Unimolecular Reactions: SN1 and E1)"
+  citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Section 7.9 (Unimolecular Reactions: SN1 and E1), pp. 361-370"
   status: unconfirmed
+notes: "Citation checked: the section title and page range match the publisher's table of contents (Klein & Starkey, Organic Chemistry 5e, Wiley 2025, ISBN 978-1-394-18937-3). The reaction itself was written by Claude Code as a standard example of this section's topic, with a deliberate error. It is not a textbook problem, so status stays unconfirmed."
 starting_materials: ["CC(C)(C)Br"]
 conditions: "H2O, heat"
 initial_species: "CC(C)(C)Br.O.O"
