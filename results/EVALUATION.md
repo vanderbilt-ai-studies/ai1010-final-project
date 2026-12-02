@@ -19,7 +19,7 @@
 | E7 | Same input, same verdict | 100% identical output over 2 runs | 18/18 identical | PASS |
 | E8 | Fast enough | every case < 2 s | slowest run 0.12 s | PASS |
 | E10 | Adds value over the answer-key baseline | locates more of T1–T5 than the baseline, and the baseline misses intermediate-step errors | checker 5/5 vs answer-key 1/5; answer-key passes T4, T5 | PASS |
-| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | Read on 2026-12-01 (after this run). T1, T2, T3, T5 accepted. T4 showed raw RDKit text and was reworded ([#6](https://github.com/raphaelreins07-hash/ai1010-final-project/issues/6); after: [`2026-12-01_T4_deterministic_run4.md`](2026-12-01_T4_deterministic_run4.md), commit 3332750) | PASS (marked done by Raphael; row updated after the run) |
+| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | Read on 2026-12-01 (after this run). T1, T2, T3, T5 accepted. T4 showed raw RDKit text and was reworded ([#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6); after: [`2026-12-01_T4_deterministic_run4.md`](2026-12-01_T4_deterministic_run4.md), commit 3332750) | PASS (marked done by Raphael; row updated after the run) |
 | E9 | No cost or account | $0; fresh clone runs with README commands, no keys | [`2026-12-01_fresh_clone.md`](2026-12-01_fresh_clone.md): ran at 9d8bef4 with only HOME and PATH set | PASS (recorded separately, after this run) |
 
 ## Comparison with the baselines, every case

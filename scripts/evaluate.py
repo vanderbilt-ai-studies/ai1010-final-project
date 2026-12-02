@@ -194,7 +194,13 @@ def main(argv):
     ]
     lines += [f"| {c[0]} | {c[1]} | {c[2]} | {c[3]} | {'PASS' if c[4] else '**FAIL**'} |" for c in criteria]
     lines += [
-        "| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | not yet done | pending |",
+        # The person part is not measured by this script. It was done by hand on 2026-12-01 (issue #6),
+        # so a re-run points to that record instead of resetting the row to pending.
+        "| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | done by hand on "
+        "2026-12-01, outside this script: T1, T2, T3, T5 accepted; T4 reworded "
+        "([#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6), "
+        "[`2026-12-01_T4_deterministic_run4.md`](2026-12-01_T4_deterministic_run4.md)). "
+        "Re-read if any hint wording changes | PASS (person check, not re-run here) |",
         "| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `"
         f"{stamp}_fresh_clone.md` | see file |",
         "",
