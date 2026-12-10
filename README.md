@@ -8,7 +8,7 @@ Project Lead: Raphael Reins, raphael.e.reins@vanderbilt.edu
 
 ## Start here: key decisions and where their records are
 
-The five most consequential decisions, each linked to where it shows. [`docs/decision_record.md`](docs/decision_record.md) quotes my own instructions to the agent from the session transcript, with times, next to the commits they led to.
+The five most consequential decisions, each linked to where it shows. [`docs/decision_record.md`](docs/decision_record.md) quotes my own instructions to the agent from the session transcript, with times, next to the commits they led to. The full text of every instruction is in [`docs/agent_instructions.md`](docs/agent_instructions.md).
 
 | Decision | Why | Record |
 |---|---|---|
@@ -105,6 +105,7 @@ See [`SPEC.md`](SPEC.md) for the full specification, acceptance criteria, and Ch
 - `results/`: every earlier run is kept too, including the BLOCKED runs of the removed AI check (`*_full*.md`)
 - `results/EVALUATION.md`: criteria E1–E10 against their standards and two baselines, with a verdict
 - GitHub issues: decisions (#1, #2), a fixed failure with before/after runs (#3), the dropped AI check (#4), the evaluation plan (#5), the T4 hint fix with before/after runs (#6), and E3/T17 fixed through an issue written before the work, with before/after runs ([#7](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/7)), and E4 with T13–T18 confirmation, left open on purpose ([#8](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/8))
+- `docs/agent_instructions.md`: every instruction I gave the agent on 2026-12-01, in full and word for word from the session transcript, with times and the commits each led to (how the build was directed before issues took over on 2026-12-10)
 - `docs/decision_record.md`: my instructions to the agent, quoted word for word from the session transcript with times, next to the commits and issues they led to
 - `docs/meeting_prep.md`: one-page summary of the project, decisions, numbers, and weak spots
 
