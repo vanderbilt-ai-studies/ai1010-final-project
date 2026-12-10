@@ -1,0 +1,23 @@
+id: T21
+name: "SN2 of 1-bromobutane with hydroxide; C-O bond forms before C-Br breaks"
+acceptance_criteria: [AC3, AC9]
+mechanism_type: SN2
+source:
+  citation: "Provided by Raphael (project lead), 2026-12-10"
+  status: unconfirmed
+notes: "Given to the agent by Raphael on 2026-12-10 as a pasted list of three wrong mechanisms (his numbering T19-T21, renumbered because T19 was taken). Not a textbook problem; who first wrote the text was not recorded. The SMILES were written by Claude Code from his step descriptions. Same kind of error as T4, on a different substrate. Stereochemistry is not checked."
+starting_materials: ["CCCCBr"]
+conditions: "NaOH"
+initial_species: "CCCCBr.[OH-]"
+steps:
+  - n: 1
+    arrows: "lone pair on hydroxide O attacks the C bonded to Br; C-Br bond stays"
+    species: "CCC[CH2-](O)Br"   # carbon with 5 bonds (C, 2 H, O, Br)
+  - n: 2
+    arrows: "C-Br bond breaks, electrons go to Br"
+    species: "CCCCO.[Br-]"
+expected:
+  first_failing_step: 1
+  rule_broken: valence
+  explanation: "Step 1 gives the attacked carbon five bonds. SN2 is concerted: the C-O bond forms while the C-Br bond breaks."
+reference_mechanism: "One concerted step: HO- attacks the CH2 from the back while Br- leaves. Products: butan-1-ol + Br-."

@@ -124,7 +124,7 @@ def main(argv):
     def in_set(names):
         return lambda r: r["id"] in names
 
-    E1 = {"T1", "T2", "T3", "T4", "T5"}
+    E1 = {"T1", "T2", "T3", "T4", "T5", "T20", "T21", "T22"}
     E2 = {"T6", "T7", "T8", "T9", "T10", "T11", "T12", "T14"}
     E3 = {"T17", "T18", "T19"}
     E4 = {"T13", "T15", "T16"}
@@ -139,7 +139,7 @@ def main(argv):
         return f"{len(ok)}/{len(total)}"
 
     criteria = [
-        ("E1", "Locates the first rule-breaking step", "100% of T1–T5 at exact step and rule",
+        ("E1", "Locates the first rule-breaking step", "100% of T1–T5, T20–T22 at exact step and rule",
          frac(ids(lambda r: r["id"] in E1 and match(r)), E1), len(ck_ok) == len(E1)),
         ("E2", "No false alarms on correct mechanisms", "0 false alarms on T6–T12, T14",
          f"{len(ids(lambda r: r['id'] in E2 and r['actual'][0] != 'pass'))} false alarms of {len(E2)}",
@@ -160,8 +160,8 @@ def main(argv):
         ("E8", "Fast enough", f"every case < {SPEED_LIMIT_S:.0f} s", f"slowest run {slowest:.2f} s",
          slowest < SPEED_LIMIT_S),
         ("E10", "Adds value over the answer-key baseline",
-         "locates more of T1–T5 than the baseline, and the baseline misses intermediate-step errors",
-         f"checker {len(ck_ok)}/5 vs answer-key {len(ak_ok)}/5; answer-key passes {', '.join(ak_missed) or 'none'}",
+         "locates more of T1–T5, T20–T22 than the baseline, and the baseline misses intermediate-step errors",
+         f"checker {len(ck_ok)}/{len(E1)} vs answer-key {len(ak_ok)}/{len(E1)}; answer-key passes {', '.join(ak_missed) or 'none'}",
          len(ck_ok) > len(ak_ok) and bool(ak_missed)),
     ]
     totals = {

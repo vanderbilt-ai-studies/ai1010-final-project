@@ -1,0 +1,26 @@
+id: T22
+name: "SN1 of tert-butyl bromide in water; a hydrogen disappears in the deprotonation"
+acceptance_criteria: [AC1, AC9]
+mechanism_type: SN1
+source:
+  citation: "Provided by Raphael (project lead), 2026-12-10"
+  status: unconfirmed
+notes: "Given to the agent by Raphael on 2026-12-10 as a pasted list of three wrong mechanisms (his numbering T19-T21, renumbered because T19 was taken). Not a textbook problem; who first wrote the text was not recorded. The SMILES were written by Claude Code from his step descriptions. Stereochemistry is not checked."
+starting_materials: ["CC(C)(C)Br"]
+conditions: "H2O"
+initial_species: "CC(C)(C)Br.O.O"
+steps:
+  - n: 1
+    arrows: "C-Br bond breaks, electrons go to Br"
+    species: "C[C+](C)C.[Br-].O.O"
+  - n: 2
+    arrows: "lone pair on water O attacks the cation"
+    species: "CC(C)(C)[OH2+].[Br-].O"
+  - n: 3
+    arrows: "O-H bond breaks; no base shown"
+    species: "CC(C)(C)O.[Br-].O"   # one H and the + charge are gone
+expected:
+  first_failing_step: 3
+  rule_broken: atom_balance
+  explanation: "Step 3 loses a hydrogen (and the positive charge with it): no proton acceptor or released proton is shown. A water molecule should take the proton and become H3O+."
+reference_mechanism: "Ionize to the tert-butyl cation, water attacks, a second water removes the proton to give tert-butanol and H3O+."

@@ -45,7 +45,7 @@ def parses(smiles):
 
 def test_cases_exist():
     ids = {load(p)["id"] for p in CASE_FILES}
-    assert {f"T{i}" for i in range(1, 19)} <= ids
+    assert {f"T{i}" for i in range(1, 23)} <= ids
 
 
 @pytest.mark.parametrize("path", CASE_FILES, ids=lambda p: p.stem)
