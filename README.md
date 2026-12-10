@@ -8,15 +8,15 @@ Project Lead: Raphael Reins, raphael.e.reins@vanderbilt.edu
 
 ## Start here: key decisions and where their records are
 
-The five most consequential decisions, each linked to where it shows:
+The five most consequential decisions, each linked to where it shows. [`docs/decision_record.md`](docs/decision_record.md) quotes my own instructions to the agent from the session transcript, with times, next to the commits they led to.
 
 | Decision | Why | Record |
 |---|---|---|
-| **Rule-based only:** dropped the AI (API-based) reasoned check rather than keep an optional mode | I chose not to use an API key. Rules give checkable, repeatable, free verdicts. The cost is that AC6/AC7 are not built | [#4](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/4) (closed, dropped by choice), SPEC [04d489b](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/04d489b), code [e0d8b4e](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/e0d8b4e) |
-| **Scope screen first:** radical/pericyclic wording gives "unsure" before any rule runs | The radical rule called a correct radical mechanism (T18) wrong. I chose "scope check first" over the other options in the issue | [#3](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/3) (before/after results in the closing comment), SPEC [cd033ac](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/cd033ac), code [c260c3e](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/c260c3e) |
-| **Compare each step to the previous step**, with a fixed check order, reporting only the first failing rule | Makes "first wrong step" well defined. Without it, T5 would not test AC4 | [#2](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/2), SPEC [36497c3](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/36497c3) |
-| **Corrected a requested test case:** T13 (missed hydride shift) was moved off the T12 substrate (the agent flagged the problem; the change was kept) | On 2-bromo-2,3-dimethylpentane the shift goes tertiary to tertiary, so skipping it is not an error. 2-bromo-3-methylbutane (secondary to tertiary) tests AC6 properly | [440e1b3](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/440e1b3), SPEC Change log, T13 `notes` |
-| **Standards before results:** evaluation criteria, standards and baselines were committed before the run that judges them | So the score can't be tuned after the fact | [#5](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/5), SPEC [8c18b95](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/8c18b95), then [`results/EVALUATION.md`](results/EVALUATION.md) |
+| **Rule-based only:** dropped the AI (API-based) reasoned check rather than keep an optional mode | I chose not to use an API key. Rules give checkable, repeatable, free verdicts. The cost is that AC6/AC7 are not built | [#4](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/4) (closed, dropped by choice), SPEC [04d489b](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/04d489b), code [e0d8b4e](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/e0d8b4e); my instruction, quoted from the transcript: [decision record](docs/decision_record.md#5-no-api-key-rule-based-only-keep-the-failing-cases) |
+| **Scope screen first:** radical/pericyclic wording gives "unsure" before any rule runs | The radical rule called a correct radical mechanism (T18) wrong. I chose "scope check first" over the other options in the issue | [#3](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/3) (before/after results in the closing comment), SPEC [cd033ac](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/cd033ac), code [c260c3e](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/c260c3e); my instruction, quoted from the transcript: [decision record](docs/decision_record.md#4-scope-check-first) |
+| **Compare each step to the previous step**, with a fixed check order, reporting only the first failing rule | Makes "first wrong step" well defined. Without it, T5 would not test AC4 | [#2](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/2), SPEC [36497c3](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/36497c3); my instruction, quoted from the transcript: [decision record](docs/decision_record.md#2-step-comparison-check-order-radicals) |
+| **Corrected a requested test case:** T13 (missed hydride shift) was moved off the T12 substrate (the agent flagged the problem; the change was kept) | On 2-bromo-2,3-dimethylpentane the shift goes tertiary to tertiary, so skipping it is not an error. 2-bromo-3-methylbutane (secondary to tertiary) tests AC6 properly | [440e1b3](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/440e1b3), SPEC Change log, T13 `notes`; my instruction, quoted from the transcript: [decision record](docs/decision_record.md#3-error-cases-first-and-no-invented-sources) |
+| **Standards before results:** evaluation criteria, standards and baselines were committed before the run that judges them | So the score can't be tuned after the fact | [#5](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/5), SPEC [8c18b95](https://github.com/vanderbilt-ai-studies/ai1010-final-project/commit/8c18b95), then [`results/EVALUATION.md`](results/EVALUATION.md); my instruction, quoted from the transcript: [decision record](docs/decision_record.md#6-hand-the-remaining-work-to-the-agent) |
 
 Also: a pass never means "correct", only "balanced, valid valences, no unexpected radicals" (SPEC, Intended behavior 5). Failed, untestable and blocked runs are all kept in `results/`.
 
@@ -54,7 +54,7 @@ These four cases are kept, with their expected results unchanged, as documented 
 
 ## How to run
 
-From a fresh clone (macOS/Linux, Python 3.9 or newer). No API key or environment variables are needed. The repository is in the course organization `vanderbilt-ai-studies`, so cloning needs a GitHub account with access to it.
+From a fresh clone (macOS/Linux, Python 3.9 or newer). No API key or environment variables are needed. The repository is public in the course organization `vanderbilt-ai-studies`, so no GitHub account is needed to clone it.
 
 ```bash
 git clone https://github.com/vanderbilt-ai-studies/ai1010-final-project.git
@@ -106,6 +106,7 @@ See [`SPEC.md`](SPEC.md) for the full specification, acceptance criteria, and Ch
 - `results/`: every earlier run is kept too, including the BLOCKED runs of the removed AI check (`*_full*.md`)
 - `results/EVALUATION.md`: criteria E1–E10 against their standards and two baselines, with a verdict
 - GitHub issues: decisions (#1, #2), a fixed failure with before/after runs (#3), the dropped AI check (#4), the evaluation plan (#5), and the T4 hint fix with before/after runs (#6)
+- `docs/decision_record.md`: my instructions to the agent, quoted word for word from the session transcript with times, next to the commits and issues they led to
 - `docs/meeting_prep.md`: one-page summary of the project, decisions, numbers, and weak spots
 
 **Board entry and consult.** The project board entry ("Orgo Mechanism Checker", repository link in Full Details) was submitted on 2026-12-01; as of 2026-12-10 it still shows "Awaiting review". I did not hold a project consult. I missed the sign-up, then emailed the TA twice to ask for a meeting and received no answer, so I completed the project without the consult. My professor later told me directly that this was fine. The emails and that permission are not recorded in this repository.
