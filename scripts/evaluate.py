@@ -36,7 +36,7 @@ SPEED_LIMIT_S = 2.0
 
 
 # Set by hand after Raphael reads the hints (E6 person part is not measured by this script).
-E6_PERSON_STATUS = "6 of 8 accepted; the reworded T4 and T21 hints (#9) are not yet re-read"
+E6_PERSON_STATUS = "PASS: all 8 accepted (T4 and T21 re-read after #9 on 2026-12-10)"
 
 
 def latest_fresh_clone():

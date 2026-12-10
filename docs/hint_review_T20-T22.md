@@ -25,3 +25,7 @@ Overall, I would keep all three hints, but simplify the SMILES notation in T21 o
 ## Outcome
 
 T20 and T22 accepted as they are. T21: the valence message is changed to describe the atom in words instead of showing the SMILES; see the issue linked from the SPEC Change log.
+
+## Re-read after #9 (2026-12-10)
+
+I read the reworded valence hints for T4 and T21 (atom described in words, no SMILES; `results/2026-12-10_T4_deterministic_run4.md`, `results/2026-12-10_T21_deterministic_run2.md`) and accepted both.
