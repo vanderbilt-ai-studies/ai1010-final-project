@@ -174,6 +174,8 @@ Scope check first
 
 **Time:** 16:54:57 · **Led to:** `04d489b` (16:55:50) spec; `e0d8b4e` (16:57:25) AI check removed; `dbfd6c1` run_all; `e6a5fbc` (16:57:37) all 18 recorded; `ca035b3` README; [#4](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/4) closed as dropped by choice.
 
+**Note (added 2026-12-10):** the instruction below says the keyword screen "was tuned on one case I wrote". That case is T18, which Claude Code wrote from my instruction 5; the quote is left as I sent it.
+
 ```text
 Change of plan: I do not want to use an API key. Make the project simpler and finish it cleanly. Follow CLAUDE.md and keep the evidence rules (no fake results, failures recorded).
 
