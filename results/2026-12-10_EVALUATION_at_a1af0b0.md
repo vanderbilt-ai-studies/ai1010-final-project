@@ -4,7 +4,7 @@
 - **Run at:** 2026-12-10T15:45:22-06:00
 - **Command:** `python scripts/evaluate.py --record`
 - **Standards:** committed in SPEC.md before this run (commit 8c18b95).
-- **Raw output:** [`2026-12-10_evaluation_raw.json`](2026-12-10_evaluation_raw.json) (both checker runs per case, timings, and baseline verdicts)
+- **Raw output:** [`2026-12-10_evaluation_raw_at_a1af0b0.json`](2026-12-10_evaluation_raw_at_a1af0b0.json) (both checker runs per case, timings, and baseline verdicts)
 
 ## Criteria
 
