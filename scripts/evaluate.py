@@ -35,6 +35,12 @@ RULE_WORDS = {"atom_balance": "Atoms", "charge_balance": "Charge", "valence": "v
 SPEED_LIMIT_S = 2.0
 
 
+def latest_fresh_clone():
+    """Newest fresh-clone record (E9 is run by hand, not by this script)."""
+    files = sorted((ROOT / "results").glob("*_fresh_clone*.md"), key=lambda p: p.stat().st_mtime)
+    return files[-1].name if files else "(none)"
+
+
 def run_checker(rel):
     t0 = time.perf_counter()
     proc = subprocess.run([sys.executable, "-m", "orgo_checker", rel], cwd=ROOT, capture_output=True, text=True)
@@ -202,7 +208,7 @@ def main(argv):
         "[`2026-12-01_T4_deterministic_run4.md`](2026-12-01_T4_deterministic_run4.md)). "
         "Re-read if any hint wording changes | PASS (person check, not re-run here) |",
         "| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `"
-        f"{stamp}_fresh_clone.md` | see file |",
+        f"{latest_fresh_clone()}` | see file |",
         "",
         "## Comparison with the baselines, every case",
         "",

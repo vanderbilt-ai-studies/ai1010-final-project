@@ -20,7 +20,7 @@
 | E8 | Fast enough | every case < 2 s | slowest run 0.12 s | PASS |
 | E10 | Adds value over the answer-key baseline | locates more of T1–T5 than the baseline, and the baseline misses intermediate-step errors | checker 5/5 vs answer-key 1/5; answer-key passes T4, T5 | PASS |
 | E6 (person part) | Hint is clear to a student | Raphael reads each failure message | done by hand on 2026-12-01, outside this script: T1, T2, T3, T5 accepted; T4 reworded ([#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6), [`2026-12-01_T4_deterministic_run4.md`](2026-12-01_T4_deterministic_run4.md)). Re-read if any hint wording changes | PASS (person check, not re-run here) |
-| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `2026-12-10_fresh_clone.md` | see file |
+| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `2026-12-10_fresh_clone_run2.md` (row updated by hand after this run to point to the newest fresh-clone record) | see file |
 
 ## Comparison with the baselines, every case
 
