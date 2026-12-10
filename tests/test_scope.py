@@ -47,3 +47,32 @@ def test_returns_unsure_before_radical_rule():
 def test_in_scope_cases_unchanged():
     assert check(case(3))["rule_broken"] == "charge_balance"  # radical-encoded charge error still caught
     assert check(case(5))["first_failing_step"] == 2
+
+
+# --- No-charge screen (issue #7) ---
+
+def test_no_charge_screen_flags_t17_and_t19():
+    for n in (17, 19):
+        hit = scope.structural_screen(case(n))
+        assert hit == {"kind": "no_charge", "step": 1}
+        r = check(case(n))
+        assert (r["verdict"], r["first_failing_step"], r["rule_broken"]) == ("unsure", None, None)
+        assert r["steps_checked"] == []
+
+
+def test_no_charge_screen_leaves_polar_cases_alone():
+    # Every in-scope case (T1-T16) has a charged species around each step, so none is flagged.
+    for n in range(1, 17):
+        assert scope.structural_screen(case(n)) is None, n
+
+
+def test_no_charge_screen_rules():
+    def one(start, end):
+        return {"initial_species": start, "steps": [{"n": 1, "species": end}]}
+    assert scope.structural_screen(one("C=CC=C.C=C", "C1=CCCCC1"))["kind"] == "no_charge"
+    # Charged on either side -> polar step, not flagged.
+    assert scope.structural_screen(one("CBr.[OH-]", "CO.[Br-]")) is None
+    # Same molecules written differently -> nothing changed, not flagged.
+    assert scope.structural_screen(one("OCC", "CCO")) is None
+    # Unreadable SMILES are left to the per-step checks.
+    assert scope.structural_screen(one("C((", "CC")) is None

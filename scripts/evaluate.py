@@ -120,7 +120,7 @@ def main(argv):
 
     E1 = {"T1", "T2", "T3", "T4", "T5"}
     E2 = {"T6", "T7", "T8", "T9", "T10", "T11", "T12", "T14"}
-    E3 = {"T17", "T18"}
+    E3 = {"T17", "T18", "T19"}
     E4 = {"T13", "T15", "T16"}
     match = lambda r: r["actual"] == r["expected"]  # noqa: E731
     fails = [r for r in rows if r["actual"][0] == "fail"]
@@ -138,7 +138,7 @@ def main(argv):
         ("E2", "No false alarms on correct mechanisms", "0 false alarms on T6–T12, T14",
          f"{len(ids(lambda r: r['id'] in E2 and r['actual'][0] != 'pass'))} false alarms of {len(E2)}",
          all(r["actual"][0] == "pass" for r in rows if r["id"] in E2)),
-        ("E3", "Unsure on out-of-scope chemistry", "100% of T17, T18 return unsure",
+        ("E3", "Unsure on out-of-scope chemistry", "100% of T17, T18, T19 return unsure",
          frac(ids(lambda r: r["id"] in E3 and r["actual"][0] == "unsure"), E3),
          all(r["actual"][0] == "unsure" for r in rows if r["id"] in E3)),
         ("E4", "Catches balanced-but-wrong chemistry (not built)", "100% of T13, T15, T16 at expected step",
@@ -166,8 +166,8 @@ def main(argv):
 
     for c in criteria:
         print(f"{c[0]:<4} {'PASS' if c[4] else 'FAIL'}  {c[1]}: {c[3]}")
-    print(f"Whole-suite matches: checker {totals['checker']}/18, answer-key baseline {totals['answer_key']}/18, "
-          f"always-pass baseline {totals['always_pass']}/18")
+    print(f"Whole-suite matches: checker {totals['checker']}/{len(rows)}, answer-key baseline {totals['answer_key']}/{len(rows)}, "
+          f"always-pass baseline {totals['always_pass']}/{len(rows)}")
 
     if not record:
         return 0
@@ -206,8 +206,8 @@ def main(argv):
         "",
         "## Comparison with the baselines, every case",
         "",
-        f"Whole-suite matches: **checker {totals['checker']}/18**, answer-key baseline {totals['answer_key']}/18, "
-        f"always-pass baseline {totals['always_pass']}/18.",
+        f"Whole-suite matches: **checker {totals['checker']}/{len(rows)}**, answer-key baseline {totals['answer_key']}/{len(rows)}, "
+        f"always-pass baseline {totals['always_pass']}/{len(rows)}.",
         "",
         "| Case | Expected | Checker | Answer-key baseline | Always-pass | Checker runs identical | Slowest run (s) |",
         "|---|---|---|---|---|---|---|",

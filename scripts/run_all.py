@@ -31,12 +31,12 @@ def summary(rows, commit, now):
         key = r["label"].split(" (")[0]
         counts[key] = counts.get(key, 0) + 1
     lines = [
-        "# Results summary: rule-based checker, T1 to T18",
+        f"# Results summary: rule-based checker, T1 to T{len(rows)}",
         "",
         f"- **Commit:** `{commit}` (every row below ran against this commit)",
         f"- **Run at:** {now.isoformat(timespec='seconds')}",
         "- **Command:** `python scripts/run_all.py --record` (runs `python -m orgo_checker <case>` for each case)",
-        "- **Checks:** scope screen, then atom balance, charge balance, valence, unexpected radicals. All code; no AI or API.",
+        "- **Checks:** scope screens (keywords, then no-charge), then atom balance, charge balance, valence, unexpected radicals. All code; no AI or API.",
         f"- **Totals:** " + ", ".join(f"{k}: {v}" for k, v in sorted(counts.items())) + f" (of {len(rows)})",
         "",
         "MATCH = the checker returned the expected result. NOT CAUGHT = the expected result needs chemical "
