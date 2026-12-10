@@ -2,7 +2,9 @@
 
 A rule-based tool that checks an organic chemistry mechanism one step at a time and tells you where the **first** step is that breaks a rule (atoms, charge, valence, unexpected radicals), instead of just handing you the answer.
 
-> AI 1010-01 final project, "Swing for the fences." Author: Raphael Reins (solo project; all contributions and decisions are mine, with AI assistance as described below).
+Project Lead: Raphael Reins, raphael.e.reins@vanderbilt.edu
+
+> AI 1010-01 final project, "Swing for the fences." Solo project: all contributions and decisions are mine, with AI assistance as described below.
 
 ## Start here: key decisions and where their records are
 
