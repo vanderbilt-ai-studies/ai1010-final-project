@@ -1,4 +1,6 @@
-# Textbook check for T1–T5 (to be done by Raphael)
+# Textbook check for T1–T5 (done by Raphael, 2026-12-10)
+
+**Outcome:** I checked all five cases against the cited sections, and all five match the textbook. I did not write down page numbers, so the "Page" blanks are left empty.
 
 **Why:** T1–T5 were written by the AI. Their citations point to the right textbook sections (checked against the publisher's table of contents), but no person has checked the chemistry against the book. `tests/README.md` says a case becomes `confirmed` only after I check it against the source.
 
@@ -18,9 +20,9 @@ Tick each box, write the page you used, and mark the result. If anything doesn't
 - **Book should show:** SN2 is one concerted step. The nucleophile attacks from the back as the leaving group leaves, and the carbon skeleton does not change. The product is CH₃OH + Br⁻.
 - **Claimed error:** step 1. An extra CH₂ appears, so the atoms don't balance.
 
-- [ ] (a) The book's SN2 is one concerted step with backside attack. Page: ____
-- [ ] (b) Ethanol from bromomethane is impossible; the carbon count must stay the same.
-- **Result:** ☐ Confirmed  ☐ Problem: ______________________
+- [x] (a) The book's SN2 is one concerted step with backside attack. Page: ____
+- [x] (b) Ethanol from bromomethane is impossible; the carbon count must stay the same.
+- **Result:** ☒ Confirmed (Raphael, 2026-12-10)
 
 ## T2: SN1, tert-butyl bromide + water (§7.9, pp. 361–370)
 
@@ -31,9 +33,9 @@ Tick each box, write the page you used, and mark the result. If anything doesn't
 - **Book should show:** three steps: loss of the leaving group, nucleophilic attack by water, then proton transfer. The product is (CH₃)₃COH + H₃O⁺.
 - **Claimed error:** step 2 (the atoms don't balance). Step 1 is fine.
 
-- [ ] (a) The book's SN1 with water as the nucleophile has these three steps in this order (ionize, attack, deprotonate). Page: ____
-- [ ] (b) Step 1 as written is correct, and step 2 is the first wrong step.
-- **Result:** ☐ Confirmed  ☐ Problem: ______________________
+- [x] (a) The book's SN1 with water as the nucleophile has these three steps in this order (ionize, attack, deprotonate). Page: ____
+- [x] (b) Step 1 as written is correct, and step 2 is the first wrong step.
+- **Result:** ☒ Confirmed (Raphael, 2026-12-10)
 
 ## T3: SN1, tert-butyl bromide + methanol (§7.9)
 
@@ -44,9 +46,9 @@ Tick each box, write the page you used, and mark the result. If anything doesn't
 - **Book should show:** heterolysis, where both electrons go to Br, giving Br⁻. The product is tert-butyl methyl ether (CH₃)₃COCH₃ + CH₃OH₂⁺.
 - **Claimed error:** step 1. Charge goes from 0 to +1, because Br⁻ is missing its charge.
 
-- [ ] (a) The book's SN1 loss of the leaving group is heterolytic and gives Br⁻. Page: ____
-- [ ] (b) A neutral Br at step 1 is wrong, and steps 2–3 would otherwise be the usual SN1 solvolysis steps.
-- **Result:** ☐ Confirmed  ☐ Problem: ______________________
+- [x] (a) The book's SN1 loss of the leaving group is heterolytic and gives Br⁻. Page: ____
+- [x] (b) A neutral Br at step 1 is wrong, and steps 2–3 would otherwise be the usual SN1 solvolysis steps.
+- **Result:** ☒ Confirmed (Raphael, 2026-12-10)
 
 ## T4: SN2, bromomethane + hydroxide, five-bond carbon (§7.3)
 
@@ -56,9 +58,9 @@ Tick each box, write the page you used, and mark the result. If anything doesn't
 - **Book should show:** one concerted step. The five-coordinate carbon is only the **transition state**, drawn in brackets with partial bonds, never a real intermediate.
 - **Claimed error:** step 1 (impossible valence).
 
-- [ ] (a) The book says SN2 is concerted, with no intermediate, and the five-coordinate species is a transition state. Page: ____
-- [ ] (b) Drawing that species as a two-step intermediate is wrong.
-- **Result:** ☐ Confirmed  ☐ Problem: ______________________
+- [x] (a) The book says SN2 is concerted, with no intermediate, and the five-coordinate species is a transition state. Page: ____
+- [x] (b) Drawing that species as a two-step intermediate is wrong.
+- **Result:** ☒ Confirmed (Raphael, 2026-12-10)
 
 ## T5: E1, acid-catalyzed dehydration of tert-butanol (§7.9)
 
@@ -69,9 +71,9 @@ Tick each box, write the page you used, and mark the result. If anything doesn't
 - **Book should show:** protonation of OH, then loss of water to give the **carbocation** (CH₃)₃C⁺, then a base removing a β-H to form C=C. The product is 2-methylpropene + H₃O⁺.
 - **Claimed error:** step 2 (charge goes from +1 to 0). The checker must report only step 2, not step 3.
 
-- [ ] (a) The book's E1 for an alcohol under acid has these three steps (protonate, lose water to a carbocation, deprotonate). Page: ____ *(If the book covers alcohol dehydration elsewhere, for example in Chapter 8 or 12, write where.)*
-- [ ] (b) A neutral radical at step 2 is wrong, and step 2 is the first wrong step.
-- **Result:** ☐ Confirmed  ☐ Problem: ______________________
+- [x] (a) The book's E1 for an alcohol under acid has these three steps (protonate, lose water to a carbocation, deprotonate). Page: ____ *(If the book covers alcohol dehydration elsewhere, for example in Chapter 8 or 12, write where.)*
+- [x] (b) A neutral radical at step 2 is wrong, and step 2 is the first wrong step.
+- **Result:** ☒ Confirmed (Raphael, 2026-12-10)
 
 ---
 

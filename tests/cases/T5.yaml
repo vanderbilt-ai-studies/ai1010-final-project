@@ -4,8 +4,8 @@ acceptance_criteria: [AC4, AC9]
 mechanism_type: E1
 source:
   citation: "Organic Chemistry, 5e (Kortext), Chapter 7, Section 7.9 (Unimolecular Reactions: SN1 and E1), pp. 361-370"
-  status: unconfirmed
-notes: "Citation checked: the section title and page range match the publisher's table of contents (Klein & Starkey, Organic Chemistry 5e, Wiley 2025, ISBN 978-1-394-18937-3). The reaction itself was written by Claude Code as a standard example of this section's topic, with a deliberate error. It is not a textbook problem, so status stays unconfirmed."
+  status: confirmed
+notes: "Citation checked: the section title and page range match the publisher's table of contents (Klein & Starkey, Organic Chemistry 5e, Wiley 2025, ISBN 978-1-394-18937-3). The reaction itself was written by Claude Code as a standard example of this section's topic, with a deliberate error. It is not a textbook problem. Confirmed by Raphael on 2026-12-10 against Section 7.9: the correct mechanism matches how the book draws this reaction type, and the student error is wrong per the book and is the first wrong step (docs/textbook_check_T1-T5.md). Page numbers were not recorded."
 starting_materials: ["CC(C)(C)O"]
 conditions: "H3O+ (catalytic acid), heat"
 initial_species: "CC(C)(C)O.[OH3+].O"

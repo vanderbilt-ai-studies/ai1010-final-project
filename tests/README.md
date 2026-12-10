@@ -40,7 +40,7 @@ Each step lists the **whole** mixture after that step, so atom and charge balanc
 
 Textbook: *Organic Chemistry*, 5e (read on Kortext).
 
-- **T1 to T5** (wrong mechanisms, AC1 to AC4): standard first-semester reactions drafted by Claude Code with deliberate errors inserted. They cite the textbook section only (7.3 or 7.9) and stay `unconfirmed` until Raphael checks the exact pages.
+- **T1 to T5** (wrong mechanisms, AC1 to AC4): standard first-semester reactions drafted by Claude Code with deliberate errors inserted. They cite the textbook section only (7.3 or 7.9). Raphael checked them against those sections on 2026-12-10, so they are `confirmed` (docs/textbook_check_T1-T5.md).
 - **T6 to T12** (correct mechanisms, AC5): taken by Raphael from specific textbook problems and solutions (cited in each file) and `confirmed`. Expected result for each is no failing step.
 - **T13 to T18** (AC6 to AC8): written by Claude Code as deliberate test cases, **not** from the textbook, and `unconfirmed`. T13 (missed hydride shift), T15 and T16 (reversed roles) need chemical reasoning, which this rule-based version does not do, so they are kept as documented known gaps with their expected results unchanged. T14 is T13's correct control. T17 and T18 are out of scope and expect `unsure`; the keyword scope screen catches T18 but not T17.
 
