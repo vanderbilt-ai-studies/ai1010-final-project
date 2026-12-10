@@ -2,7 +2,7 @@
 
 These are excerpts of my own messages to the coding agent (Claude Code) on 2026-12-01, copied word for word from the session transcript. The transcript is stored locally by Claude Code (`~/.claude/projects/.../f933c87d-dbec-40c9-97de-ab0a094763d8.jsonl`) and is not committed, because it also holds account details. Times are Central (UTC−6), taken from the transcript's timestamps. Each excerpt is followed by the commit or issue it led to, so the times can be compared.
 
-I wrote the short messages myself. The longer numbered instructions were drafted with a second AI chat and pasted by me; I chose what to send. Excerpts are shortened with "…" only.
+I wrote the short messages myself. The longer numbered instructions were drafted with a second Claude chat and pasted by me; I chose what to send. Excerpts are shortened with "…" only.
 
 ## 1. Review before building (16:11:56)
 
