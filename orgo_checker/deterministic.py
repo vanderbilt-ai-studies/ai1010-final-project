@@ -67,9 +67,27 @@ def _overfull_atoms(frag):
             q = atom.GetFormalCharge()
             charge = "no charge" if q == 0 else f"a charge of {q:+d}"
             name = table.GetElementName(atom.GetAtomicNum()).lower()
-            found.append(f"a {name} atom with {charge} has {bonds} bonds (counting bonds to H), "
-                         f"but it can have at most {max(allowed)}")
+            found.append(f"a {name} atom with {charge} ({_neighbors_text(atom, table)}) has {bonds} bonds "
+                         f"(counting bonds to H), but it can have at most {max(allowed)}")
     return found
+
+
+_NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def _neighbors_text(atom, table):
+    """What an atom is bonded to, in words: 'bonded to one bromine, one carbon, one oxygen and two hydrogens'."""
+    counts = Counter(table.GetElementName(n.GetAtomicNum()).lower() for n in atom.GetNeighbors())
+    if atom.GetTotalNumHs():
+        counts["hydrogen"] += atom.GetTotalNumHs()
+    parts = []
+    for el in sorted(counts):
+        n = counts[el]
+        parts.append(f"{_NUMBER_WORDS.get(n, str(n))} {el}{'s' if n > 1 else ''}")
+    if not parts:
+        return "bonded to nothing"
+    listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return "bonded to " + listed
 
 
 def valence_problems(smiles):
@@ -140,9 +158,14 @@ def _run_checks(prev_smiles, cur_smiles, prev_label, cur_label):
     if vp:
         results["valence"] = "fail"
         first = vp[0]
-        what = "; ".join(first["atoms"]) or "an atom has more bonds than its charge allows"
+        if first["atoms"]:
+            what = "; ".join(first["atoms"])
+            where = f"Impossible valence in {cur_label}: {what}. "
+        else:  # wording could not be produced (#9 stop rule): fall back to naming the species
+            where = (f"Impossible valence in {cur_label}: in {first['species']}, "
+                     f"an atom has more bonds than its charge allows. ")
         return results, "valence", (
-            f"Impossible valence in {cur_label}: in {first['species']}, {what}. "
+            where +
             f"If a new bond forms to an atom that is already full, another bond to that atom "
             f"has to break in the same step."
         )

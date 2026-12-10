@@ -31,14 +31,27 @@ def test_valence():
     assert r["rule_broken"] == "valence"
     # Plain-language hint (issue #6): names the element, charge, bond count and limit; no raw RDKit text.
     msg = r["message"]
-    assert "carbon atom with a charge of -1 has 5 bonds" in msg and "at most 3" in msg
+    assert "carbon atom with a charge of -1" in msg and "has 5 bonds" in msg and "at most 3" in msg
     assert "RDKit" not in msg and "atom #" not in msg
+    # Issue #9: the atom is described in words (what it is bonded to), not as SMILES.
+    assert "bonded to one bromine, three hydrogens and one oxygen" in msg
+    assert "O[CH3-]Br" not in msg
+
+
+def test_valence_hint_has_no_smiles_t21():
+    # Issue #9 acceptance: the T21 hint contains no SMILES of the step's species.
+    species = "CCC[CH2-](O)Br"
+    r = check_mechanism("CCCCBr.[OH-]", [{"n": 1, "species": species}, {"n": 2, "species": "CCCCO.[Br-]"}])
+    assert (r["first_failing_step"], r["rule_broken"]) == (1, "valence")
+    assert species not in r["message"] and "[" not in r["message"]
+    assert "bonded to one bromine, one carbon, two hydrogens and one oxygen" in r["message"]
 
 
 def test_valence_wording_helper():
     from orgo_checker.deterministic import _overfull_atoms
     assert _overfull_atoms("CC(C)(C)(C)C") == [
-        "a carbon atom with no charge has 5 bonds (counting bonds to H), but it can have at most 4"]
+        "a carbon atom with no charge (bonded to five carbons) has 5 bonds (counting bonds to H), "
+        "but it can have at most 4"]
     # Valid ions are not described as over-full.
     for ok in ["C[C+](C)C", "C1CC2[Br+]C2C1", "C[N+](C)(C)C", "CC(O)=[OH+]"]:
         assert _overfull_atoms(ok) == []
