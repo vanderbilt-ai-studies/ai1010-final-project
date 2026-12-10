@@ -10,7 +10,7 @@ Students make errors in the middle of a mechanism, but they only check their fin
 
 ```bash
 .venv/bin/python -m orgo_checker tests/cases/T4.yaml   # SN2 with a 5-bond carbon: valence error at step 1
-.venv/bin/python scripts/run_all.py                    # all 18 cases: 14 MATCH, 4 NOT CAUGHT
+.venv/bin/python scripts/run_all.py                    # all 19 cases: 16 MATCH, 3 NOT CAUGHT
 .venv/bin/python scripts/evaluate.py                   # E1–E10 vs baselines
 ```
 
@@ -20,11 +20,11 @@ What to point out in T4: atoms and charge both balance, so only the valence chec
 
 | | Result |
 |---|---|
-| Criteria met | 8 of 10 (E3 and E4 fail) |
+| Criteria met | 9 of 10 (E4 fails; E3 fixed in #7) |
 | Error cases located at the exact step and rule (T1–T5) | checker 5/5, answer-key baseline 1/5 |
 | False alarms on correct textbook mechanisms (T6–T12, T14) | 0 of 8 |
-| Whole suite (18 cases) | checker 14, answer-key 9, always-pass 8 |
-| Same output on repeat runs / slowest run | 18/18 / 0.13 s |
+| Whole suite (19 cases) | checker 16, answer-key 9, always-pass 8 |
+| Same output on repeat runs / slowest run | 19/19 / 0.12 s |
 
 ## Five decisions and why
 
@@ -37,8 +37,8 @@ What to point out in T4: atoms and charge both balance, so only the valence chec
 ## Weak spots (say them before he asks)
 
 - **E4 (0/3):** mechanisms that balance but are chemically wrong aren't caught: a missed hydride shift (T13) and swapped roles (T15, T16).
-- **E3 (1/2):** the keyword screen misses a Diels–Alder that doesn't name itself (T17).
-- **Case sources:** T6–T12 are confirmed from Klein & Starkey 5e. T1–T5 and T13–T18 were written by AI and are **not confirmed** against the book. All SMILES were checked against PubChem names.
+- **E3 was fixed late (#7):** the no-charge screen catches T17 and T19, but it is tested only on AI-written cases and misses out-of-scope chemistry with charges.
+- **Case sources:** T6–T12 are confirmed from Klein & Starkey 5e. T1–T5 were written by AI and checked by me against §7.3/§7.9; T13–T19 were written by AI and are **not confirmed**. All SMILES were checked against PubChem names.
 - The repo is public right now (after the move to the org); I asked Ryan to make it private.
 
 ## Questions to ask Ryan
