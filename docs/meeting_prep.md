@@ -10,7 +10,7 @@ Students make errors in the middle of a mechanism, but they only check their fin
 
 ```bash
 .venv/bin/python -m orgo_checker tests/cases/T4.yaml   # SN2 with a 5-bond carbon: valence error at step 1
-.venv/bin/python scripts/run_all.py                    # all 19 cases: 16 MATCH, 3 NOT CAUGHT
+.venv/bin/python scripts/run_all.py                    # all 22 cases: 19 MATCH, 3 NOT CAUGHT
 .venv/bin/python scripts/evaluate.py                   # E1–E10 vs baselines
 ```
 
@@ -21,10 +21,10 @@ What to point out in T4: atoms and charge both balance, so only the valence chec
 | | Result |
 |---|---|
 | Criteria met | 9 of 10 (E4 fails; E3 fixed in #7) |
-| Error cases located at the exact step and rule (T1–T5) | checker 5/5, answer-key baseline 1/5 |
+| Error cases located at the exact step and rule (T1–T5, T20–T22) | checker 8/8, answer-key baseline 2/8 |
 | False alarms on correct textbook mechanisms (T6–T12, T14) | 0 of 8 |
-| Whole suite (19 cases) | checker 16, answer-key 9, always-pass 8 |
-| Same output on repeat runs / slowest run | 19/19 / 0.12 s |
+| Whole suite (22 cases) | checker 19, answer-key 10, always-pass 8 |
+| Same output on repeat runs / slowest run | 22/22 / 0.16 s |
 
 ## Five decisions and why
 
