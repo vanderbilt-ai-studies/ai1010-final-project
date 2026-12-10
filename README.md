@@ -103,7 +103,10 @@ See [`SPEC.md`](SPEC.md) for the full specification, acceptance criteria, and Ch
 - `results/SUMMARY.md`: one table of all 18 cases from a single run, linking each result file
 - `results/`: every earlier run is kept too, including the BLOCKED runs of the removed AI check (`*_full*.md`)
 - `results/EVALUATION.md`: criteria E1–E10 against their standards and two baselines, with a verdict
-- GitHub issues: decisions (#1, #2), a fixed failure with before/after runs (#3), the dropped AI check (#4), and the evaluation plan (#5)
+- GitHub issues: decisions (#1, #2), a fixed failure with before/after runs (#3), the dropped AI check (#4), the evaluation plan (#5), and the T4 hint fix with before/after runs (#6)
+- `docs/meeting_prep.md`: one-page summary of the project, decisions, numbers, and weak spots
+
+**Board entry and consult.** The project board entry ("Orgo Mechanism Checker", repository link in Full Details) was submitted on 2026-12-01; as of 2026-12-10 it still shows "Awaiting review". I did not hold a project consult (I missed the sign-up); my professor told me directly that this was fine. That permission is not recorded in this repository.
 
 ## Data notice
 
