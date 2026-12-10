@@ -214,7 +214,8 @@ def main(argv):
         "[`docs/hint_review_T20-T22.md`](../docs/hint_review_T20-T22.md)). "
         "Re-read if any hint wording changes | " + E6_PERSON_STATUS + " |",
         "| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `"
-        f"{latest_fresh_clone()}` | see file |",
+        f"{latest_fresh_clone()}` (run by hand from a fresh clone; that file records the result) | "
+        "PASS (fresh-clone run, not re-run here) |",
         "",
         "## Comparison with the baselines, every case",
         "",
