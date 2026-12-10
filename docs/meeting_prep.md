@@ -1,6 +1,6 @@
 # Meeting prep: TA consult (Ryan Li)
 
-One page for the consult. Numbers come from `results/EVALUATION.md` (evaluation at 44cefa1; re-checked at 45eba6c, same results).
+One page for the consult. Numbers come from `results/EVALUATION.md` (first run at 44cefa1; rerun and recorded at a1af0b0 with the same results).
 
 ## 30-second pitch
 
