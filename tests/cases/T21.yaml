@@ -5,7 +5,7 @@ mechanism_type: SN2
 source:
   citation: "Provided by Raphael (project lead), 2026-12-10"
   status: unconfirmed
-notes: "Given to the agent by Raphael on 2026-12-10 as a pasted list of three wrong mechanisms (his numbering T19-T21, renumbered because T19 was taken). Not a textbook problem; who first wrote the text was not recorded. The SMILES were written by Claude Code from his step descriptions. Same kind of error as T4, on a different substrate. Stereochemistry is not checked."
+notes: "Given to the agent by Raphael on 2026-12-10 in a pasted list of three wrong mechanisms (his numbering T19-T21, renumbered because T19 was taken). Unlike T20 and T22, he did not say where this one came from. Not a textbook problem. The SMILES were written by Claude Code from his step descriptions. Same kind of error as T4, on a different substrate. Stereochemistry is not checked."
 starting_materials: ["CCCCBr"]
 conditions: "NaOH"
 initial_species: "CCCCBr.[OH-]"

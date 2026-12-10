@@ -3,9 +3,9 @@ name: "E1 of tert-butanol with H2SO4; protonated alcohol drawn with a neutral ox
 acceptance_criteria: [AC2, AC9]
 mechanism_type: E1
 source:
-  citation: "Provided by Raphael (project lead), 2026-12-10"
+  citation: "Raphael's course notes, with TA comments (his account); given to the agent 2026-12-10"
   status: unconfirmed
-notes: "Given to the agent by Raphael on 2026-12-10 as a pasted list of three wrong mechanisms (his numbering T19-T21, renumbered because T19 was taken). Not a textbook problem; who first wrote the text was not recorded. The SMILES were written by Claude Code from his step descriptions. Stereochemistry is not checked."
+notes: "Source: Raphael's own notes, with comments from his TA (Raphael's account, given 2026-12-10). He gave it to the agent on 2026-12-10 in a pasted list of three wrong mechanisms (his numbering T19-T21, renumbered because T19 was taken). Not a textbook problem. The SMILES were written by Claude Code from his step descriptions. Stereochemistry is not checked."
 starting_materials: ["CC(C)(C)O"]
 conditions: "H2SO4, heat"
 initial_species: "CC(C)(C)O.OS(=O)(=O)O"
