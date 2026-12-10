@@ -1,7 +1,7 @@
 # Evaluation run (SPEC.md criteria E1–E10, issue #5)
 
-- **Commit:** `5a86be4ad2804717651175f7abcbea87d537aa92`
-- **Run at:** 2026-12-10T17:28:10-06:00
+- **Commit:** `5f984c6ef7129800b446f1ad4f82181d2b91cc35`
+- **Run at:** 2026-12-10T17:30:52-06:00
 - **Command:** `python scripts/evaluate.py --record`
 - **Standards:** committed in SPEC.md before this run (commit 8c18b95).
 - **Raw output:** [`2026-12-10_evaluation_raw.json`](2026-12-10_evaluation_raw.json) (both checker runs per case, timings, and baseline verdicts)
@@ -17,10 +17,10 @@
 | E5 | Hint does not give away the answer | no failure message leaks later species or the reference | 0 leaks in 8 failure messages | PASS |
 | E6 | Hint names step and rule (code part) | every failure message names step and rule | 8/8 failure messages | PASS |
 | E7 | Same input, same verdict | 100% identical output over 2 runs | 22/22 identical | PASS |
-| E8 | Fast enough | every case < 2 s | slowest run 0.13 s | PASS |
+| E8 | Fast enough | every case < 2 s | slowest run 0.16 s | PASS |
 | E10 | Adds value over the answer-key baseline | locates more of T1–T5, T20–T22 than the baseline, and the baseline misses intermediate-step errors | checker 8/8 vs answer-key 2/8; answer-key passes T4, T5, T20, T21 | PASS |
 | E6 (person part) | Hint is clear to a student | Raphael reads each failure message | done by hand, outside this script. 2026-12-01: T1, T2, T3, T5 accepted; T4 reworded ([#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6)). 2026-12-10: T20, T22 accepted; T21 (and T4, same message) reworded to drop SMILES ([#9](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/9), [`docs/hint_review_T20-T22.md`](../docs/hint_review_T20-T22.md)). Re-read if any hint wording changes | PASS: all 8 accepted (T4 and T21 re-read after #9 on 2026-12-10) |
-| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `2026-12-10_fresh_clone_run4.md` (fresh clone run at 4e3cf2e, before this record; the checker code is unchanged since) | see file |
+| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `2026-12-10_fresh_clone_run4.md` (run by hand from a fresh clone; that file records the result) | PASS (fresh-clone run, not re-run here) |
 
 ## Comparison with the baselines, every case
 
@@ -37,19 +37,19 @@ Whole-suite matches: **checker 19/22**, answer-key baseline 10/22, always-pass b
 | T7 | pass | pass (MATCH) | pass | pass | yes | 0.12 |
 | T8 | pass | pass (MATCH) | pass | pass | yes | 0.12 |
 | T9 | pass | pass (MATCH) | pass | pass | yes | 0.12 |
-| T10 | pass | pass (MATCH) | pass | pass | yes | 0.12 |
+| T10 | pass | pass (MATCH) | pass | pass | yes | 0.11 |
 | T11 | pass | pass (MATCH) | pass | pass | yes | 0.12 |
 | T12 | pass | pass (MATCH) | pass | pass | yes | 0.12 |
-| T13 | fail at step 2 (missed_rearrangement) | pass (NOT CAUGHT) | pass | pass | yes | 0.12 |
+| T13 | fail at step 2 (missed_rearrangement) | pass (NOT CAUGHT) | pass | pass | yes | 0.11 |
 | T14 | pass | pass (MATCH) | pass | pass | yes | 0.12 |
-| T15 | fail at step 1 (reversed_roles) | pass (NOT CAUGHT) | pass | pass | yes | 0.12 |
-| T16 | fail at step 1 (reversed_roles) | pass (NOT CAUGHT) | pass | pass | yes | 0.12 |
+| T15 | fail at step 1 (reversed_roles) | pass (NOT CAUGHT) | pass | pass | yes | 0.13 |
+| T16 | fail at step 1 (reversed_roles) | pass (NOT CAUGHT) | pass | pass | yes | 0.16 |
 | T17 | unsure | unsure (MATCH) | pass | pass | yes | 0.12 |
 | T18 | unsure | unsure (MATCH) | fail at step 3 (radical) | pass | yes | 0.11 |
-| T19 | unsure | unsure (MATCH) | pass | pass | yes | 0.11 |
+| T19 | unsure | unsure (MATCH) | pass | pass | yes | 0.12 |
 | T20 | fail at step 1 (charge_balance) | fail at step 1 (charge_balance) (MATCH) | pass | pass | yes | 0.12 |
 | T21 | fail at step 1 (valence) | fail at step 1 (valence) (MATCH) | pass | pass | yes | 0.12 |
-| T22 | fail at step 3 (atom_balance) | fail at step 3 (atom_balance) (MATCH) | fail at step 3 (atom_balance) | pass | yes | 0.11 |
+| T22 | fail at step 3 (atom_balance) | fail at step 3 (atom_balance) (MATCH) | fail at step 3 (atom_balance) | pass | yes | 0.12 |
 
 ## Verdict (written after reading the run above; the standards were fixed beforehand in SPEC.md)
 
