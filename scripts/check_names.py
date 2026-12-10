@@ -40,6 +40,22 @@ CLAIMS = [
     ("T13", "substrate", "CC(Br)C(C)C", "2-bromo-3-methylbutane"),
     ("T13", "student's product", "CC(O)C(C)C", "3-methylbutan-2-ol"),
     ("T14", "product", "CCC(C)(C)O", "2-methylbutan-2-ol"),
+    # Added 2026-12-10 so every case's key molecules are checked, not only T6-T14.
+    ("T1", "substrate", "CBr", "bromomethane"),
+    ("T1", "student's product", "CCO", "ethanol"),
+    ("T2", "substrate", "CC(C)(C)Br", "2-bromo-2-methylpropane"),
+    ("T2", "student's product", "CCC(C)(C)O", "2-methylbutan-2-ol"),
+    ("T3", "product", "COC(C)(C)C", "2-methoxy-2-methylpropane"),
+    ("T4", "product", "CO", "methanol"),
+    ("T5", "substrate", "CC(C)(C)O", "2-methylpropan-2-ol"),
+    ("T5", "product", "C=C(C)C", "2-methylprop-1-ene"),
+    ("T15", "substrate", "CC(=O)O", "acetic acid"),
+    ("T16", "product", "COC", "methoxymethane"),
+    ("T17", "diene", "C=CC=C", "buta-1,3-diene"),
+    ("T17", "product", "C1=CCCCC1", "cyclohexene"),
+    ("T18", "product", "CBr", "bromomethane"),
+    ("T19", "substrate", "C=CC(C)C(C)C=C", "3,4-dimethylhexa-1,5-diene"),
+    ("T19", "product", "CC=CCCC=CC", "octa-2,6-diene"),
 ]
 
 
