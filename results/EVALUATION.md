@@ -20,7 +20,7 @@
 | E8 | Fast enough | every case < 2 s | slowest run 0.13 s | PASS |
 | E10 | Adds value over the answer-key baseline | locates more of T1–T5, T20–T22 than the baseline, and the baseline misses intermediate-step errors | checker 8/8 vs answer-key 2/8; answer-key passes T4, T5, T20, T21 | PASS |
 | E6 (person part) | Hint is clear to a student | Raphael reads each failure message | done by hand, outside this script. 2026-12-01: T1, T2, T3, T5 accepted; T4 reworded ([#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6)). 2026-12-10: T20, T22 accepted; T21 (and T4, same message) reworded to drop SMILES ([#9](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/9), [`docs/hint_review_T20-T22.md`](../docs/hint_review_T20-T22.md)). Re-read if any hint wording changes | 6 of 8 accepted; the reworded T4 and T21 hints (#9) are not yet re-read |
-| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `2026-12-10_fresh_clone_run3.md` | see file |
+| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `2026-12-10_fresh_clone_run4.md` (row updated by hand: the fresh clone was run after this evaluation) | see file |
 
 ## Comparison with the baselines, every case
 
