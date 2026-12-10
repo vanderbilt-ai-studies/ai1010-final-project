@@ -30,7 +30,7 @@ Working document. Every revision should link the issue, result, or consult decis
 - Input format: typed text and SMILES (drawing input is a stretch goal, not required).
 - Chemistry coverage (initial): SN1, SN2, E1, E2, acid/base proton transfer, carbonyl addition, electrophilic addition to alkenes. Anything else is out of scope until added here.
 - Assumes the student's starting material and conditions are entered correctly.
-- Test problems are adapted from my Organic Chemistry textbook and problem sets. Each case in `tests/` records its source (chapter or problem set), and the reference answer comes from that source.
+- Test cases come from two kinds of source, and each case in `tests/` records which. T6–T12 are textbook worked solutions (Klein & Starkey 5e), so their reference answer comes from the book. T1–T5 and T13–T18 were written by the AI as deliberate errors or scope tests; their expected answers are the AI's and are labeled `unconfirmed` until checked against the book. No real student work has been tested (assumption: the AI-written errors resemble real ones).
 
 ### Sources: why each was chosen and what was checked
 
@@ -116,9 +116,9 @@ Planned and tracked in [#5](https://github.com/vanderbilt-ai-studies/ai1010-fina
 
 ## Open questions
 
-- Which chapters/problem sets will `tests/` cases come from, and how much can be reproduced versus paraphrased (cite the source and keep cases short)?
-- Best input format for arrows that is still easy for a student to type.
-- How reliable would an AI reasoned check be by itself, compared to with the rule-based checks first? (Not answered: the reasoned check was never run.)
+- ~~Which chapters/problem sets will `tests/` cases come from?~~ Answered: Chapter 7 (§7.3 SN2, §7.9 SN1/E1) worked solutions for T6–T12, cited in each case; error cases were written by the AI (see Inputs above). Still open: wrong mechanisms from real homework, which would make E1 a stronger test.
+- ~~Best input format for arrows?~~ Decided for this version: each step gives the SMILES of everything present after it plus a short typed description of the arrows. Only the SMILES are checked; the arrow text is read only by the scope screen. Drawn arrows stay a stretch goal (drawing input).
+- How reliable would an AI reasoned check be by itself, compared to with the rule-based checks first? (Not answered: the reasoned check was never run; see #4.)
 
 ## Change log
 
@@ -140,3 +140,4 @@ Planned and tracked in [#5](https://github.com/vanderbilt-ai-studies/ai1010-fina
 | 2026-12-01 | Added a Sources table: why each source was chosen, what was checked, what is assumed. T1–T5 citations now carry page ranges | [#5](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/5): source judgment. Publisher TOC check and `results/2026-12-01_compound_names.md` |
 | 2026-12-01 | E6 person part done: Raphael read the five failure messages, accepted four, and had the valence hint (T4) reworded to drop RDKit's raw text. Standard unchanged | [#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6); before `results/2026-12-01_T4_deterministic_run3.md` (dbfd6c1), after `results/2026-12-01_T4_deterministic_run4.md` (3332750) |
 | 2026-12-01 | Repository moved from a personal account (`raphaelreins07-hash`) to the course organization `vanderbilt-ai-studies`. Links updated; GitHub redirects the old ones. Commits, issues and their dates are unchanged. Result files keep the old address as it was recorded | Course instructions (Brightspace, Nov 12): the project repository must be a private repo in `vanderbilt-ai-studies` that the course team can read. Making it private needs an org owner, because the transfer removed admin rights |
+| 2026-12-10 | Sources line now says which cases come from the textbook and which were written by the AI (it said all reference answers came from the book). Open questions updated to what was decided | Independent rubric review on 2026-12-10 found both out of date; no behavior change |
