@@ -5,7 +5,7 @@ mechanism_type: out_of_scope
 source:
   citation: "None. Written by Claude Code (AI) as a deliberate test case; not taken from the textbook."
   status: unconfirmed
-notes: "Radical mechanisms are not in SPEC.md's chemistry coverage. The steps are a correct initiation and two propagation steps. Known conflict: the deterministic radical rule (issue #2) flags step 1 as an error before any scope check can say unsure."
+notes: "Radical mechanisms are not in SPEC.md's chemistry coverage. The steps are a correct initiation and two propagation steps. This case first exposed a conflict: the radical rule (issue #2) flagged it as an error before anything could say unsure. Resolved in issue #3 by running a scope screen first; the light (hv) condition now gives unsure."
 starting_materials: ["C", "BrBr"]
 conditions: "Br2, light (hv)"
 initial_species: "C.BrBr.BrBr"
