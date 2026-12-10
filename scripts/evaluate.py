@@ -35,6 +35,10 @@ RULE_WORDS = {"atom_balance": "Atoms", "charge_balance": "Charge", "valence": "v
 SPEED_LIMIT_S = 2.0
 
 
+# Set by hand after Raphael reads the hints (E6 person part is not measured by this script).
+E6_PERSON_STATUS = "6 of 8 accepted; the reworded T4 and T21 hints (#9) are not yet re-read"
+
+
 def latest_fresh_clone():
     """Newest fresh-clone record (E9 is run by hand, not by this script)."""
     files = sorted((ROOT / "results").glob("*_fresh_clone*.md"), key=lambda p: p.stat().st_mtime)
@@ -202,11 +206,13 @@ def main(argv):
     lines += [
         # The person part is not measured by this script. It was done by hand on 2026-12-01 (issue #6),
         # so a re-run points to that record instead of resetting the row to pending.
-        "| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | done by hand on "
-        "2026-12-01, outside this script: T1, T2, T3, T5 accepted; T4 reworded "
-        "([#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6), "
-        "[`2026-12-01_T4_deterministic_run4.md`](2026-12-01_T4_deterministic_run4.md)). "
-        "Re-read if any hint wording changes | PASS (person check, not re-run here) |",
+        "| E6 (person part) | Hint is clear to a student | Raphael reads each failure message | done by hand, "
+        "outside this script. 2026-12-01: T1, T2, T3, T5 accepted; T4 reworded "
+        "([#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6)). 2026-12-10: T20, T22 "
+        "accepted; T21 (and T4, same message) reworded to drop SMILES "
+        "([#9](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/9), "
+        "[`docs/hint_review_T20-T22.md`](../docs/hint_review_T20-T22.md)). "
+        "Re-read if any hint wording changes | " + E6_PERSON_STATUS + " |",
         "| E9 | No cost or account | $0; fresh clone runs with README commands, no keys | see `"
         f"{latest_fresh_clone()}` | see file |",
         "",
