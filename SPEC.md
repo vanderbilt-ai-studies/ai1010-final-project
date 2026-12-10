@@ -33,7 +33,7 @@ Working document. Every revision should link the issue, result, or consult decis
 - Input format: typed text and SMILES (drawing input is a stretch goal, not required).
 - Chemistry coverage (initial): SN1, SN2, E1, E2, acid/base proton transfer, carbonyl addition, electrophilic addition to alkenes. Anything else is out of scope until added here. Not every listed type is tested yet: there is no correct-mechanism case for proton transfer (T15 is a proton-transfer error the checker cannot catch) and no case at all for carbonyl addition, so no false-alarm claim is made for those two.
 - Assumes the student's starting material and conditions are entered correctly.
-- Test cases come from two kinds of source, and each case in `tests/` records which. T6–T12 are textbook worked solutions (Klein & Starkey 5e), so their reference answer comes from the book. T1–T5 and T13–T19 were written by the AI as deliberate errors or scope tests; their expected answers are the AI's. T1–T5 were checked by me against the cited textbook sections on 2026-12-10 and are `confirmed`; T13–T19 are still `unconfirmed`. No real student work has been tested (assumption: the AI-written errors resemble real ones).
+- Test cases come from three kinds of source, and each case in `tests/` records which. T6–T12 are textbook worked solutions (Klein & Starkey 5e), so their reference answer comes from the book. T1–T5 and T13–T19 were written by the AI as deliberate errors or scope tests; their expected answers are the AI's. T1–T5 were checked by me against the cited textbook sections on 2026-12-10 and are `confirmed`; T13–T19 are still `unconfirmed`. T20–T22 are three wrong mechanisms I gave the agent on 2026-12-10 (who first wrote them was not recorded); the agent only turned my step descriptions into SMILES, and they are `unconfirmed`. No real student work has been tested (assumption: these errors resemble real ones).
 
 ### Sources: why each was chosen and what was checked
 
@@ -57,9 +57,9 @@ Each criterion is an observable check, linked to cases in `tests/`.
 
 | ID | Criterion | Test cases |
 |---|---|---|
-| AC1 | Detects an atom-count mismatch at the step where it happens | T1, T2 |
-| AC2 | Detects a charge-balance error at the step where it happens | T3 |
-| AC3 | Flags an impossible valence (e.g., 5 bonds to carbon) | T4 |
+| AC1 | Detects an atom-count mismatch at the step where it happens | T1, T2, T22 |
+| AC2 | Detects a charge-balance error at the step where it happens | T3, T20 |
+| AC3 | Flags an impossible valence (e.g., 5 bonds to carbon) | T4, T21 |
 | AC4 | Stops at the **first** wrong step, even if later steps are also wrong | T5 |
 | AC5 | Accepts a correct SN2, SN1, E1, E2, or electrophilic-addition-to-alkene mechanism without false alarms | T6 to T12 (T9 is electrophilic addition; T12 is SN1 with a correct hydride shift), T14 |
 | AC6 | Flags a missed carbocation rearrangement in an SN1/E1 case | **Not built in this version:** it needs reasoning that the rule-based checks cannot do. T13 is kept as a documented known gap (T14 and T12 are correct-shift controls) |
@@ -87,16 +87,16 @@ Planned and tracked in [#5](https://github.com/vanderbilt-ai-studies/ai1010-fina
 
 | ID | Criterion | Source | Standard (pass/fail) | Grader | Cases |
 |---|---|---|---|---|---|
-| E1 | Locates the first rule-breaking step | User need: students need *where* it went wrong (User and need); AC1–AC4 | 100% of rule-detectable error cases flagged at exactly the expected step **and** with the expected rule | Code (`scripts/run_all.py` compares with the case file) | T1–T5 |
+| E1 | Locates the first rule-breaking step | User need: students need *where* it went wrong (User and need); AC1–AC4 | 100% of rule-detectable error cases flagged at exactly the expected step **and** with the expected rule | Code (`scripts/run_all.py` compares with the case file) | T1–T5, T20–T22 |
 | E2 | No false alarms on correct mechanisms | User: a false alarm teaches a wrong rule; expert: these are textbook solutions; AC5 | 0 false alarms: 100% of correct cases return pass | Code | T6–T12 (textbook), T14 |
 | E3 | Says "unsure" on out-of-scope chemistry instead of guessing | The thing: a rule checker cannot judge chemistry it does not cover; AC8 | 100% of out-of-scope cases return unsure | Code | T17, T18, T19 (T19 added for #7; the standard is unchanged) |
 | E4 | Catches errors that are balanced but chemically wrong | Expert (course): skipped rearrangements and reversed roles are common exam errors; AC6, AC7 | 100% of these cases flagged at the expected step. **Not built in this version, so expected to fail** | Code | T13, T15, T16 |
 | E5 | Hint does not give away the answer | User/teaching value; AC9 | No failure message contains any species SMILES from a later step, or text from the case's reference mechanism | Code (string check over every failure message) | every case that fails |
 | E6 | Hint is usable | User: the student has to know where to look | Every failure message names the step number and the rule in plain words (code check). Whether the wording is clear to a student can only be judged by a person | Code + person (Raphael: done 2026-12-01, see [#6](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/6)) | every case that fails |
-| E7 | Same input, same verdict | The thing: a checker that changes its answer cannot be trusted | 100% identical JSON output across 2 runs of every case | Code | T1–T19 |
-| E8 | Fast enough for self-study | User: quick feedback while working a problem set | Each case returns in under 2 s on a laptop (wall clock, including Python start-up) | Code (timing) | T1–T19 |
+| E7 | Same input, same verdict | The thing: a checker that changes its answer cannot be trusted | 100% identical JSON output across 2 runs of every case | Code | T1–T22 |
+| E8 | Fast enough for self-study | User: quick feedback while working a problem set | Each case returns in under 2 s on a laptop (wall clock, including Python start-up) | Code (timing) | T1–T22 |
 | E9 | No cost or account needed | User: a student at 11 PM has no API key | $0 per check; runs from a fresh clone with the commands in README "How to run", no keys or environment variables | Person/agent: fresh-clone run, output recorded | – |
-| E10 | Adds value over the answer-key baseline | The thing: the tool must do something the student cannot already do | Locates the error step in more of T1–T5 than the answer-key baseline, and the baseline misses at least the cases where only an intermediate step is wrong | Code (baseline in `scripts/evaluate.py`) | T1–T19 |
+| E10 | Adds value over the answer-key baseline | The thing: the tool must do something the student cannot already do | Locates the error step in more of T1–T5 and T20–T22 than the answer-key baseline, and the baseline misses at least the cases where only an intermediate step is wrong | Code (baseline in `scripts/evaluate.py`) | T1–T22 |
 
 **Weighing.** E2 (no false alarms) and E5 (no answer leak) count most: a tool that calls a correct textbook mechanism wrong, or hands over the answer, does harm. E1 is next. E4 is a known gap in this version and is reported as a failure, not dropped. E8 and E9 matter to the user, but only as thresholds.
 
@@ -150,3 +150,4 @@ Planned and tracked in [#5](https://github.com/vanderbilt-ai-studies/ai1010-fina
 | 2026-12-10 | Opened [#7](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/7) (E3: T17 not caught) and [#8](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/8) (E4: T13, T15, T16; confirm T13–T18) with goals, acceptance criteria, boundaries and stop rules. Both stay open as recorded limits | Third independent rubric review: unresolved failures had no open issue (CLAUDE.md rule 4) |
 | 2026-12-10 | Scope check gains a structural no-charge screen: a step whose species changed but where no atom carries a formal charge before or after gives unsure. T19 added to AC8 and E3 (E3 standard unchanged: 100% of out-of-scope cases) | [#7](https://github.com/vanderbilt-ai-studies/ai1010-final-project/issues/7): T17 passed because the keyword screen only reads words. T19 was written and its before result recorded (`results/2026-12-10_T19_deterministic.md`, T17: `results/2026-12-10_T17_deterministic_run2.md`) before this change |
 | 2026-12-10 | Case lists and counts updated for T19 (E7, E8, sources, misleading-score answer). PubChem check extended to every case's key molecules | Fifth independent rubric review: case lists lagged T19, and the README said every case SMILES was checked when the first check covered only T6–T14 |
+| 2026-12-10 | Added T20–T22 (rule-breaking errors I supplied: neutral oxonium O, five-bond carbon, lost H) to AC1–AC3, E1 and E10. Standards unchanged | Rubric reviews: every error case had been written by the agent. Expected answers were written into the case files before the checker was run on them |
